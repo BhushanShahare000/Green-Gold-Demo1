@@ -1,0 +1,114 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { CartProvider } from '@/context/CartContext';
+import { WishlistProvider } from '@/context/WishlistContext';
+import AnnouncementBar from '@/components/AnnouncementBar';
+import Navbar from '@/components/Navbar';
+import CartDrawer from '@/components/CartDrawer';
+import Footer from '@/components/Footer';
+import ChandanCursorAndSound from '@/components/ChandanCursorAndSound';
+import { generateOrganizationJsonLd, generateWebsiteJsonLd } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://greengoldorganics.in'),
+  title: {
+    default: 'Green Gold Organics | 100% Pure Mysore Sandalwood (Chandan), Sticks, Powder & Forest Botanicals',
+    template: '%s | Green Gold Organics',
+  },
+  description:
+    'Shop authentic 100% pure Mysore Sandalwood (Chandan) sticks, cold-milled Chandan powder in eco-friendly Kraft pouches, luxury sliding drawer gift sets, and pure Vedic skincare botanicals. Ethically harvested, lab-certified purity.',
+  keywords: [
+    'Green Gold Organics',
+    'Chandan',
+    'Mysore Sandalwood',
+    'Pure Chandan Powder',
+    'Chandan Sticks',
+    'Chandan Lakdi',
+    'Sandalwood Gift Box',
+    'Santalum Album',
+    'Rakta Chandan',
+    'Sandalwood Essential Oil',
+    'Ayurvedic Chandan Ubtan',
+    'Vedic Aromatics',
+    'Natural Sandalwood Sahana',
+  ],
+  authors: [{ name: 'Green Gold Organics' }],
+  creator: 'Green Gold Organics',
+  publisher: 'Green Gold Organics',
+  icons: {
+    icon: '/images/brand/logo.png',
+    apple: '/images/brand/logo.png',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://greengoldorganics.in',
+    siteName: 'Green Gold Organics',
+    title: 'Green Gold Organics | 100% Pure Mysore Sandalwood (Chandan) & Sacred Botanicals',
+    description:
+      'Experience authentic mature Mysore Sandalwood sticks, pure cold-milled Chandan powder in Kraft pouches, and heirloom luxury gift boxes.',
+    images: [
+      {
+        url: '/images/brand/logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Green Gold Organics Pure Sandalwood Heritage',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Green Gold Organics | Pure Mysore Chandan & Organics',
+    description:
+      'Buy 100% authentic Mysore Sandalwood sticks, pure Chandan powder, and luxury collector boxes directly from Green Gold Organics.',
+    images: ['/images/brand/logo.png'],
+  },
+  alternates: {
+    canonical: 'https://greengoldorganics.in',
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const organizationJsonLd = generateOrganizationJsonLd();
+  const websiteJsonLd = generateWebsiteJsonLd();
+
+  return (
+    <html lang="en">
+      <body className="min-h-screen flex flex-col antialiased bg-[#fcfbf7] text-stone-900 selection:bg-amber-500 selection:text-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <CartProvider>
+          <WishlistProvider>
+            <AnnouncementBar />
+            <Navbar />
+            <CartDrawer />
+            <ChandanCursorAndSound />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </WishlistProvider>
+        </CartProvider>
+      </body>
+    </html>
+  );
+}
