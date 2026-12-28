@@ -111,7 +111,7 @@ export default function ChandanParallaxStory() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-14 sm:py-20 bg-gradient-to-b from-[#fdfcf9] via-[#f8f0df] to-[#fdfcf9] overflow-hidden border-y border-amber-900/10"
+      className="relative py-14 sm:py-20 bg-gradient-to-b from-[#fcfbf7] via-[#f7f2e8] to-[#fcfbf7] overflow-hidden border-y border-[#e6dac3]"
     >
       {/* Lightweight Horizontal Background Watermark */}
       <div className="hidden sm:block absolute inset-x-0 top-1/2 -translate-y-1/2 pointer-events-none select-none overflow-hidden opacity-[0.05]">
@@ -122,17 +122,17 @@ export default function ChandanParallaxStory() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-[11px] font-extrabold uppercase tracking-widest shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#fcfbf7] border border-[#d8c7a3] text-[#16271b] text-[11px] font-bold uppercase tracking-widest shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#9a7220]" />
             SIGNATURE MYSORE COLLECTION
           </span>
-          <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 tracking-tight">
+          <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#16271b] tracking-tight">
             Three Expressions of{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-orange-700">
+            <span className="italic text-[#9a7220]">
               Pure Chandan
             </span>
           </h2>
-          <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
             Shop our core Mysore Sandalwood line—crafted for sacred Agni rituals, radiant skin lepam, and royal gifting.
           </p>
         </div>
@@ -145,10 +145,10 @@ export default function ChandanParallaxStory() {
             return (
               <div
                 key={p.id}
-                className={`spotlight-card spotlight-parallax-${idx} ${meta.parallaxClass} bg-white/95 rounded-3xl border-2 border-amber-300/80 p-5 sm:p-6 shadow-xl hover:shadow-2xl transition-shadow flex flex-col justify-between`}
+                className={`spotlight-card spotlight-parallax-${idx} ${meta.parallaxClass} bg-[#fcfbf7] rounded-3xl border border-[#e3d7be] p-5 sm:p-6 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between`}
               >
                 <div>
-                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-amber-50 border border-amber-200 mb-4">
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#f7f2e8] border border-[#e6dac3] mb-4">
                     <Image
                       src={p.image || meta.fallbackImage}
                       alt={p.name}
@@ -156,20 +156,20 @@ export default function ChandanParallaxStory() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-amber-950 text-[10px] font-extrabold tracking-wider uppercase border border-amber-300 shadow-xs">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#fcfbf7]/95 text-[#16271b] text-[10px] font-bold tracking-wider uppercase border border-[#d8c7a3] shadow-xs">
                       {meta.tag}
                     </span>
-                    <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-lg bg-stone-950/85 text-amber-300 text-[11px] font-bold">
+                    <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-lg bg-[#16271b]/90 text-[#f5dfb0] text-[11px] font-semibold">
                       {p.defaultSize}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-lg sm:text-xl font-extrabold text-stone-900 leading-snug">
-                    <Link href={`/products/${p.slug}`} className="hover:text-amber-800 transition-colors">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#16271b] leading-snug">
+                    <Link href={`/products/${p.slug}`} className="hover:text-[#9a7220] transition-colors">
                       {p.name}
                     </Link>
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1.5 line-clamp-2">{p.shortDescription}</p>
+                  <p className="text-xs text-[#4a574d] mt-1.5 line-clamp-2">{p.shortDescription}</p>
 
                   <ul className="mt-3 space-y-1.5">
                     {meta.bullets.map((b, i) => (
@@ -181,13 +181,13 @@ export default function ChandanParallaxStory() {
                   </ul>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-amber-100 flex items-center justify-between gap-3">
+                <div className="mt-5 pt-4 border-t border-[#e6dac3] flex items-center justify-between gap-3">
                   <div>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-serif text-2xl font-extrabold text-stone-900">₹{p.price}</span>
+                      <span className="font-serif text-2xl font-bold text-[#16271b]">₹{p.price}</span>
                       <span className="text-xs text-stone-400 line-through">₹{p.originalPrice}</span>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-700">
+                    <span className="text-[10px] font-bold text-[#2f5b3a]">
                       Save ₹{p.originalPrice - p.price}
                     </span>
                   </div>
@@ -196,10 +196,10 @@ export default function ChandanParallaxStory() {
                     <button
                       type="button"
                       onClick={() => handleQuickAdd(p)}
-                      className={`px-4 py-2.5 rounded-xl text-xs font-extrabold text-white shadow-md transition-all flex items-center gap-1.5 ${
+                      className={`px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 ${
                         addedId === p.id
-                          ? 'bg-emerald-600'
-                          : `bg-gradient-to-r ${meta.accent} hover:opacity-95`
+                          ? 'bg-emerald-700 text-white'
+                          : 'bg-[#16271b] hover:bg-[#1e3525] text-[#f5dfb0] border border-[#c89b3c]/40'
                       }`}
                     >
                       {addedId === p.id ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
@@ -207,7 +207,7 @@ export default function ChandanParallaxStory() {
                     </button>
                     <Link
                       href={`/products/${p.slug}`}
-                      className="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors"
+                      className="p-2.5 rounded-xl bg-[#f7f2e8] hover:bg-[#efe6d5] text-[#16271b] border border-[#d8c7a3] transition-colors"
                       title="Inspect Product"
                     >
                       <ArrowRight className="w-4 h-4" />

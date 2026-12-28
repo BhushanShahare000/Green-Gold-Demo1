@@ -1277,5 +1277,10 @@
       "verified": true
     }
   ],
-  "enquiries": []
+  "enquiries": [],
+  "admin": {
+    "email": "admin@greengoldorganics.in",
+    "passwordHash": "$2a$10$jxRvTOwt5FfK5JwpabcpveLCjyZ6L5mEH27UhdgGxeJhdjgZb8mKi",
+    "updatedAt": "2026-12-26T14:20:37.304Z"
+  }
 }

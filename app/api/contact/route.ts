@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server';
 import { addEnquiry, getEnquiries } from '@/lib/db';
+import { getAdminSession, unauthorizedAdminResponse } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   const enquiries = getEnquiries();
   return NextResponse.json({
     success: true,

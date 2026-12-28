@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
-import { products, categories } from '@/lib/data/products';
+import { products } from '@/lib/data/products';
+import { SITE_URL } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://indoherbals.in';
+  const baseUrl = SITE_URL;
 
   // Static core routes
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -40,14 +41,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Dynamic Category routes
-  const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({
-    url: `${baseUrl}/products?category=${cat.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }));
-
-  return [...staticRoutes, ...productRoutes, ...categoryRoutes];
+  return [...staticRoutes, ...productRoutes];
 }
 

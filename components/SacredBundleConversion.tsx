@@ -84,43 +84,43 @@ export default function SacredBundleConversion() {
 
   return (
     <section ref={sectionRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
-      <div className="relative rounded-3xl bg-gradient-to-br from-[#fffdf8] via-[#fef7e6] to-[#faeacc] border-2 border-amber-400/70 p-6 sm:p-10 lg:p-14 shadow-2xl">
+      <div className="relative rounded-3xl bg-gradient-to-br from-[#fcfbf7] via-[#f7f2e8] to-[#f1e9da] border border-[#d8c7a3] p-6 sm:p-10 lg:p-14 shadow-xl">
         {/* Ambient Sunlight Glows */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-amber-400/20 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-orange-400/15 rounded-full blur-[110px] pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#c89b3c]/15 rounded-full blur-[110px] pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#16271b]/5 rounded-full blur-[110px] pointer-events-none" />
 
         <div className="relative z-10 space-y-10">
           {/* Header */}
           <div className="bundle-header flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 border border-orange-300 text-orange-950 text-xs font-extrabold tracking-wider uppercase shadow-xs">
-                <Flame className="w-3.5 h-3.5 text-orange-600 animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#16271b] border border-[#c89b3c]/40 text-[#f5dfb0] text-xs font-bold tracking-wider uppercase shadow-xs">
+                <Flame className="w-3.5 h-3.5 text-[#c89b3c]" />
                 <span>MOST LOVED BY DEVOTEES • COMPLETE 3-PIECE RITUAL</span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#16271b] leading-tight">
                 The Complete Mysore{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-orange-700">
+                <span className="italic text-[#9a7220]">
                   Chandan Sanctuary Trio
                 </span>
               </h2>
-              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
                 Why choose one? Own the full sacred ritual: <strong>Pure Chandan Sticks</strong> for Agni Havan, <strong>Cold-Milled Kraft Pouch</strong> for daily skin radiance, and the <strong>Luxury Drawer Gift Box</strong> for heirloom gifting.
               </p>
             </div>
 
-            <div className="flex flex-col items-start lg:items-end gap-1.5 bg-white/95 border border-amber-300 rounded-2xl px-5 py-3.5 shadow-md">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
-                <Clock className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="flex flex-col items-start lg:items-end gap-1.5 bg-[#fcfbf7] border border-[#d8c7a3] rounded-2xl px-5 py-3.5 shadow-sm">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#2f5b3a]">
+                <Clock className="w-3.5 h-3.5 text-[#2f5b3a]" />
                 <span>Limited Aged Batch • Dispatches in 24 Hours</span>
               </div>
               <div className="flex items-baseline gap-2.5">
-                <span className="font-serif text-3xl font-extrabold text-stone-900">₹{totalPrice}</span>
+                <span className="font-serif text-3xl font-bold text-[#16271b]">₹{totalPrice}</span>
                 <span className="text-sm text-stone-400 line-through">₹{totalMrp}</span>
-                <span className="text-xs font-extrabold text-white bg-emerald-600 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-[#f5dfb0] bg-[#16271b] px-2.5 py-0.5 rounded-full">
                   SAVE ₹{totalSavings}
                 </span>
               </div>
-              <span className="text-[11px] text-amber-900 font-semibold">
+              <span className="text-[11px] text-[#8f6a1e] font-semibold">
                 + Apply code <strong className="underline">CHANDAN10</strong> at checkout for extra 10% OFF!
               </span>
             </div>
@@ -131,30 +131,30 @@ export default function SacredBundleConversion() {
             {bundleItems.map((item, idx) => (
               <div
                 key={item.id}
-                className={`bundle-item-card bundle-parallax-${idx + 1} bg-white rounded-2xl border border-amber-200/90 p-4 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between`}
+                className={`bundle-item-card bundle-parallax-${idx + 1} bg-[#fcfbf7] rounded-2xl border border-[#e3d7be] p-4 shadow-sm hover:shadow-lg transition-shadow flex flex-col justify-between`}
               >
                 <div>
-                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-amber-50 border border-amber-100 mb-4">
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#f7f2e8] border border-[#e6dac3] mb-4">
                     <Image
                       src={item.image}
                       alt={item.name}
                       fill
                       className="object-cover"
                     />
-                    <span className="absolute top-2.5 left-2.5 bg-white/95 text-amber-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-amber-300 shadow-xs">
+                    <span className="absolute top-2.5 left-2.5 bg-[#fcfbf7]/95 text-[#16271b] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#d8c7a3] shadow-xs">
                       0{idx + 1} • {idx === 0 ? 'SKIN LEPAM' : idx === 1 ? 'AGNI HAVAN' : 'ROYAL BOX'}
                     </span>
                   </div>
-                  <h3 className="font-serif text-base font-bold text-stone-900 line-clamp-1">
+                  <h3 className="font-serif text-base font-bold text-[#16271b] line-clamp-1">
                     {item.name}
                   </h3>
-                  <p className="text-xs text-stone-600 mt-1 line-clamp-2">{item.shortDescription}</p>
+                  <p className="text-xs text-[#4a574d] mt-1 line-clamp-2">{item.shortDescription}</p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-amber-100 flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-900">{item.defaultSize}</span>
+                <div className="mt-4 pt-3 border-t border-[#e6dac3] flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#8f6a1e]">{item.defaultSize}</span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-sm font-extrabold text-stone-900">₹{item.price}</span>
+                    <span className="text-sm font-bold text-[#16271b]">₹{item.price}</span>
                     <span className="text-[11px] text-stone-400 line-through">₹{item.originalPrice}</span>
                   </div>
                 </div>
@@ -163,18 +163,18 @@ export default function SacredBundleConversion() {
           </div>
 
           {/* High-Conversion CTA Footer */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-amber-300/60">
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-stone-700">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-[#d8c7a3]/60">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#4a574d]">
               <span className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-amber-700" />
+                <Truck className="w-4 h-4 text-[#8f6a1e]" />
                 Free Insured Express Delivery
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                <ShieldCheck className="w-4 h-4 text-[#2f5b3a]" />
                 Lab-Certified Santalol Purity
               </span>
               <span className="flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-amber-600" />
+                <Sparkles className="w-4 h-4 text-[#9a7220]" />
                 7-Day Purity Guarantee
               </span>
             </div>
@@ -182,10 +182,10 @@ export default function SacredBundleConversion() {
             <button
               type="button"
               onClick={handleAddBundle}
-              className={`w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-sm tracking-wide shadow-xl transition-all flex items-center justify-center gap-2.5 ${
+              className={`w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg transition-all flex items-center justify-center gap-2.5 ${
                 bundleAdded
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-gradient-to-r from-amber-600 via-orange-500 to-amber-600 hover:from-amber-700 hover:to-orange-600 text-white shadow-amber-600/30 hover:scale-[1.02]'
+                  ? 'bg-emerald-700 text-white'
+                  : 'bg-[#16271b] hover:bg-[#1e3525] text-[#f5dfb0] border border-[#c89b3c]/50 hover:scale-[1.01]'
               }`}
             >
               {bundleAdded ? (

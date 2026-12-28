@@ -49,21 +49,21 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <GsapReveal className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold tracking-wider uppercase mb-1 border border-amber-200">
-              <Sparkles className="w-3 h-3 text-amber-600" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#f5ebd4] text-[#16271b] text-[11px] font-bold tracking-wider uppercase mb-1 border border-[#d8c7a3]">
+              <Sparkles className="w-3 h-3 text-[#9a7220]" />
               PURE MYSORE CHANDAN
             </div>
-            <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-stone-900">
-              Featured Chandan &amp; Herbal Creations
+            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#16271b]">
+              Featured Chandan &amp; <span className="italic text-[#9a7220]">Herbal Creations</span>
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+            <p className="text-xs sm:text-sm text-[#4a574d] mt-1">
               Authentic Sandalwood powder pouches, genuine heartwood sticks, and luxury sliding drawer boxes.
             </p>
           </div>
 
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:text-amber-700 group border-b border-amber-500/50 pb-0.5 self-start md:self-auto"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16271b] hover:text-[#9a7220] group border-b border-[#c89b3c] pb-0.5 self-start md:self-auto"
           >
             <span>View All {products.length} Products</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -92,15 +92,15 @@ export default function HomePage() {
       {/* 8. CATEGORIES GRID */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <GsapReveal className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-amber-800">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#8f6a1e]">
             SACRED BOTANICAL COLLECTIONS
           </span>
           <GsapSplitHeading
             text="Explore Green Gold"
             highlight="Organics"
-            className="mt-1 font-serif text-2xl sm:text-4xl font-extrabold text-stone-900"
+            className="mt-1 font-serif text-2xl sm:text-4xl font-semibold text-[#16271b]"
           />
-          <p className="mt-2 text-xs sm:text-sm text-stone-600">
+          <p className="mt-2 text-xs sm:text-sm text-[#4a574d]">
             From wild Mysore Sandalwood logs to single-origin Kraft herbal pouches and heirloom collector boxes.
           </p>
         </GsapReveal>
@@ -110,20 +110,22 @@ export default function HomePage() {
             <Link
               key={cat.id}
               href={`/products?category=${cat.slug}`}
-              className="group relative rounded-2xl overflow-hidden bg-white border border-amber-200/80 shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 text-center flex flex-col justify-between"
+              className="group relative rounded-2xl overflow-hidden bg-[#fcfbf7] border border-[#e6dac3] shadow-sm hover:shadow-lg hover:border-[#c89b3c] transition-all duration-300 text-center flex flex-col justify-between"
             >
-              <div className="aspect-square overflow-hidden bg-amber-50/40 relative">
-                <img
+              <div className="aspect-square overflow-hidden bg-[#f7f2e8] relative">
+                <Image
                   src={cat.image}
                   alt={cat.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 17vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
               </div>
-              <div className="p-3 bg-white border-t border-amber-100">
-                <h3 className="font-serif text-xs font-bold text-stone-900 group-hover:text-amber-800 transition-colors truncate">
+              <div className="p-3 bg-[#fcfbf7] border-t border-[#e6dac3]">
+                <h3 className="font-serif text-xs font-bold text-[#16271b] group-hover:text-[#9a7220] transition-colors truncate">
                   {cat.name}
                 </h3>
-                <span className="text-[10px] text-stone-500 font-medium">
+                <span className="text-[10px] text-[#5c685e] font-medium">
                   {cat.itemCount} Items
                 </span>
               </div>
@@ -244,15 +246,15 @@ export default function HomePage() {
       {/* 9. VERIFIED CUSTOMER REVIEWS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <GsapReveal className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-amber-800">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#8f6a1e]">
             COMMUNITY PRAISE
           </span>
           <GsapSplitHeading
             text="Echoes of Divine"
             highlight="Sandalwood"
-            className="mt-1 font-serif text-2xl sm:text-4xl font-extrabold text-stone-900"
+            className="mt-1 font-serif text-2xl sm:text-4xl font-semibold text-[#16271b]"
           />
-          <p className="mt-2 text-xs sm:text-sm text-stone-600">
+          <p className="mt-2 text-xs sm:text-sm text-[#4a574d]">
             Real experiences from Ayurvedic practitioners, temples, and luxury skincare devotees across India.
           </p>
         </GsapReveal>
@@ -261,31 +263,31 @@ export default function HomePage() {
           {sampleReviews.map((rev) => (
             <div
               key={rev.id}
-              className="p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="p-6 rounded-2xl bg-[#fcfbf7] border border-[#e6dac3] shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-1 text-amber-500 mb-3">
+                <div className="flex items-center gap-1 text-[#c89b3c] mb-3">
                   {[...Array(rev.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-4 h-4 fill-[#c89b3c] text-[#c89b3c]" />
                   ))}
                 </div>
                 {rev.title && (
-                  <h4 className="font-serif text-base font-bold text-stone-900 mb-2">
+                  <h4 className="font-serif text-base font-bold text-[#16271b] mb-2">
                     &ldquo;{rev.title}&rdquo;
                   </h4>
                 )}
-                <p className="text-xs text-stone-600 leading-relaxed italic">
+                <p className="text-xs text-[#4a574d] leading-relaxed italic">
                   &ldquo;{rev.comment}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-amber-100 flex items-center justify-between">
+              <div className="mt-5 pt-4 border-t border-[#e6dac3] flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-stone-900">{rev.userName}</p>
-                  <p className="text-[11px] text-stone-500">{rev.userCity}</p>
+                  <p className="text-xs font-bold text-[#16271b]">{rev.userName}</p>
+                  <p className="text-[11px] text-[#5c685e]">{rev.userCity}</p>
                 </div>
                 {rev.verified && (
-                  <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200">
+                  <span className="text-[10px] font-semibold text-[#2f5b3a] bg-[#eef5ef] px-2 py-0.5 rounded-full flex items-center gap-1 border border-[#cfe0d2]">
                     <ShieldCheck className="w-3 h-3" />
                     Verified Buyer
                   </span>
@@ -298,15 +300,15 @@ export default function HomePage() {
 
       {/* 10. NEWSLETTER & VIP SANCTUARY */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <GsapReveal direction="up" className="rounded-3xl bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100 p-8 sm:p-12 text-center text-stone-900 border-2 border-amber-300 shadow-xl">
+        <GsapReveal direction="up" className="rounded-3xl bg-gradient-to-r from-[#f7f2e8] via-[#fcfbf7] to-[#f1e9da] p-8 sm:p-12 text-center text-[#16271b] border border-[#d8c7a3] shadow-lg">
           <div className="max-w-2xl mx-auto space-y-4">
-            <span className="text-xs font-bold tracking-widest text-amber-900 uppercase">
+            <span className="text-xs font-bold tracking-widest text-[#8f6a1e] uppercase">
               JOIN THE ROYAL SANCTUARY
             </span>
-            <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-stone-900">
-              Receive 10% Off Your First Sandalwood Order
+            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#16271b]">
+              Receive 10% Off Your First <span className="italic text-[#9a7220]">Sandalwood</span> Order
             </h2>
-            <p className="text-xs sm:text-sm text-stone-700">
+            <p className="text-xs sm:text-sm text-[#4a574d]">
               Subscribe for private invitations to rare single-origin heartwood batches, Vedic seasonal harvesting rituals, and exclusive gift sets.
             </p>
             <NewsletterForm />

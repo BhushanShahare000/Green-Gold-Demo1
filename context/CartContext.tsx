@@ -63,15 +63,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = (product: Product, quantity = 1, selectedSize?: string) => {
     const size = selectedSize || product.defaultSize || (product.sizes && product.sizes[0]) || 'Standard';
-    const existingIndex = items.findIndex(
-      (item) => item.productId === product.id && item.selectedSize === size
-    );
-
-    if (existingIndex > -1) {
-      const updated = [...items];
-      updated[existingIndex].quantity += quantity;
-      setItems(updated);
-    } else {
+    setItems((prev) => {
+      const existingIndex = prev.findIndex(
+        (item) => item.productId === product.id && item.selectedSize === size
+      );
+      if (existingIndex > -1) {
+        return prev.map((item, idx) =>
+          idx === existingIndex ? { ...item, quantity: item.quantity + quantity } : item
+        );
+      }
       const newItem: CartItem = {
         id: `${product.id}-${size}-${Date.now()}`,
         productId: product.id,
@@ -80,8 +80,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         selectedSize: size,
         price: product.price,
       };
-      setItems((prev) => [...prev, newItem]);
-    }
+      return [...prev, newItem];
+    });
     setIsCartOpen(true);
   };
 

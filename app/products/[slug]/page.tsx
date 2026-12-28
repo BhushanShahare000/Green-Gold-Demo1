@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [product.image],
     },
     alternates: {
-      canonical: `https://indoherbals.in/products/${product.slug}`,
+      canonical: `https://greengoldorganics.in/products/${product.slug}`,
     },
   };
 }

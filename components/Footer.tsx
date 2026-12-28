@@ -194,9 +194,6 @@ export default function Footer() {
             <Link href="/contact" className="hover:text-amber-300 transition-colors">
               Corporate Gifting
             </Link>
-            <Link href="/admin" className="hover:text-amber-300 transition-colors flex items-center gap-1">
-              Admin Portal
-            </Link>
           </div>
         </div>
       </div>

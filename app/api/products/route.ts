@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getProducts, addProduct } from '@/lib/db';
+import { getAdminSession, unauthorizedAdminResponse } from '@/lib/adminAuth';
 import { Product } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -43,6 +44,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   try {
     const body = await request.json();
     if (!body.name || !body.price) {

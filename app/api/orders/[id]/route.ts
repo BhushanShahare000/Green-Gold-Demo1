@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getOrders, updateOrderStatus } from '@/lib/db';
+import { getAdminSession, unauthorizedAdminResponse } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,6 +8,9 @@ export async function GET(
   request: Request,
   { params }: { params: { id: string } }
 ) {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   const orders = getOrders();
   const order = orders.find((o) => o.id === params.id || o.orderNumber === params.id);
 
@@ -21,6 +25,9 @@ export async function PATCH(
   request: Request,
   { params }: { params: { id: string } }
 ) {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   try {
     const { status } = await request.json();
     const updated = updateOrderStatus(params.id, status);

@@ -18,6 +18,11 @@ interface StoreData {
     message: string;
     createdAt: string;
   }>;
+  admin?: {
+    email: string;
+    passwordHash: string;
+    updatedAt: string;
+  };
 }
 
 function initialData(): StoreData {
@@ -227,5 +232,16 @@ export function addEnquiry(enquiry: { name: string; email: string; phone: string
   store.enquiries.unshift(newEnquiry);
   saveStore(store);
   return newEnquiry;
+}
+
+export function getAdminAccount() {
+  return getStore().admin || null;
+}
+
+export function saveAdminAccount(admin: { email: string; passwordHash: string; updatedAt: string }) {
+  const store = getStore();
+  store.admin = admin;
+  saveStore(store);
+  return admin;
 }
 

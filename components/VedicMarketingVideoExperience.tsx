@@ -423,37 +423,37 @@ export default function VedicMarketingVideoExperience() {
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
-        <div className="vedic-video-header flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-amber-200/80">
+        <div className="vedic-video-header flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#e6dac3]">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-amber-300/80 text-amber-900 text-xs font-bold tracking-wider uppercase shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fcfbf7] border border-[#d8c7a3] text-[#16271b] text-xs font-bold tracking-wider uppercase shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#9a7220]" />
               <span>THE DUAL SACRED ESSENCE OF MYSORE SANDALWOOD</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-[1.15]">
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#16271b] tracking-tight leading-[1.15]">
               Fire in Agni for Havan •{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-amber-800">
+              <span className="italic text-[#9a7220]">
                 Gold on Skin for Radiance
               </span>
             </h2>
-            <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
               Explore how authentic Sandalwood serves two eternal purposes: pure sticks offered in sacred Yajna flames to purify the universe, and stone-milled powder applied to the skin for celestial cooling and golden glow.
             </p>
           </div>
 
           {/* Mode Switcher Buttons */}
-          <div className="flex flex-wrap items-center gap-2 bg-white/95 p-1.5 rounded-2xl border border-amber-200/90 shadow-md backdrop-blur-md">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 bg-[#fcfbf7]/95 p-1.5 rounded-2xl border border-[#d8c7a3] shadow-sm backdrop-blur-md w-full lg:w-auto">
             <button
               onClick={() => {
                 setActiveMode('havan');
                 setProgress(0);
               }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                 activeMode === 'havan'
-                  ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-amber-50'
+                  ? 'bg-[#16271b] text-[#f5dfb0] border border-[#c89b3c]/40 shadow-sm'
+                  : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Flame className="w-4 h-4 text-amber-200" />
+              <Flame className={`w-4 h-4 ${activeMode === 'havan' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
               <span>Agni Havan (Fire)</span>
             </button>
 
@@ -462,13 +462,13 @@ export default function VedicMarketingVideoExperience() {
                 setActiveMode('skin');
                 setProgress(0);
               }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                 activeMode === 'skin'
-                  ? 'bg-gradient-to-r from-amber-600 to-amber-500 text-white shadow-md'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-amber-50'
+                  ? 'bg-[#16271b] text-[#f5dfb0] border border-[#c89b3c]/40 shadow-sm'
+                  : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Sparkles className="w-4 h-4 text-amber-200" />
+              <Sparkles className={`w-4 h-4 ${activeMode === 'skin' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
               <span>Skin Glow (Face Lepam)</span>
             </button>
 
@@ -477,13 +477,13 @@ export default function VedicMarketingVideoExperience() {
                 setActiveMode('grind');
                 setProgress(0);
               }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                 activeMode === 'grind'
-                  ? 'bg-emerald-700 text-white shadow-md'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-amber-50'
+                  ? 'bg-[#16271b] text-[#f5dfb0] border border-[#c89b3c]/40 shadow-sm'
+                  : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Droplets className="w-4 h-4 text-emerald-200" />
+              <Droplets className={`w-4 h-4 ${activeMode === 'grind' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
               <span>Stone Grinding</span>
             </button>
 
@@ -492,13 +492,13 @@ export default function VedicMarketingVideoExperience() {
                 setActiveMode('unbox');
                 setProgress(0);
               }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                 activeMode === 'unbox'
-                  ? 'bg-stone-900 text-amber-300 shadow-md'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-amber-50'
+                  ? 'bg-[#16271b] text-[#f5dfb0] border border-[#c89b3c]/40 shadow-sm'
+                  : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Layers className="w-4 h-4 text-amber-400" />
+              <Layers className={`w-4 h-4 ${activeMode === 'unbox' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
               <span>Luxury Drawer Box</span>
             </button>
           </div>
@@ -659,21 +659,21 @@ export default function VedicMarketingVideoExperience() {
             </div>
 
             {/* Scientific Validation Note */}
-            <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1">
-              <p className="text-[11px] font-bold text-amber-900 uppercase tracking-wide flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-amber-600" />
+            <div className="p-4 rounded-2xl bg-[#f7f2e8] border border-[#e6dac3] space-y-1">
+              <p className="text-[11px] font-bold text-[#16271b] uppercase tracking-wide flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#2f5b3a]" />
                 Laboratory Purity Evidence
               </p>
-              <p className="text-xs text-stone-700 leading-relaxed">
+              <p className="text-xs text-[#4a574d] leading-relaxed">
                 {activeConfig.scienceNote}
               </p>
             </div>
 
             {/* Steps in Ritual */}
-            <div className="space-y-2 border-t border-amber-100 pt-4">
+            <div className="space-y-2 border-t border-[#e6dac3] pt-4">
               {activeConfig.steps.map((st, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-xs text-stone-800">
-                  <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-bold border border-amber-300 flex items-center justify-center flex-shrink-0 font-mono text-[10px] mt-0.5">
+                <div key={i} className="flex items-start gap-2.5 text-xs text-[#16271b]">
+                  <span className="w-5 h-5 rounded-full bg-[#f5ebd4] text-[#8f6a1e] font-bold border border-[#d8c7a3] flex items-center justify-center flex-shrink-0 font-mono text-[10px] mt-0.5">
                     {i + 1}
                   </span>
                   <span>{st}</span>
@@ -683,9 +683,9 @@ export default function VedicMarketingVideoExperience() {
 
             {/* Product Card & 1-Click Purchase */}
             <div className="pt-2">
-              <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 shadow-sm flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-amber-200 flex-shrink-0 bg-stone-100">
+              <div className="p-4 rounded-2xl bg-[#fcfbf7] border border-[#d8c7a3] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#e6dac3] flex-shrink-0 bg-[#f7f2e8]">
                     <Image
                       src={activeConfig.productImage}
                       alt={activeConfig.productName}
@@ -693,12 +693,12 @@ export default function VedicMarketingVideoExperience() {
                       className="object-cover"
                     />
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-stone-900 line-clamp-1">
+                  <div className="min-w-0">
+                    <h4 className="text-xs font-bold text-[#16271b] line-clamp-1">
                       {activeConfig.productName}
                     </h4>
                     <div className="flex items-baseline gap-2 mt-0.5">
-                      <span className="text-base font-bold text-amber-800">
+                      <span className="text-base font-bold text-[#16271b]">
                         ₹{activeConfig.price}
                       </span>
                       <span className="text-xs text-stone-400 line-through">
@@ -711,10 +711,10 @@ export default function VedicMarketingVideoExperience() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className={`px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2 flex-shrink-0 ${
+                  className={`w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-md flex items-center justify-center gap-2 flex-shrink-0 ${
                     added
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-white shadow-amber-600/20'
+                      ? 'bg-emerald-700 text-white'
+                      : 'bg-[#16271b] hover:bg-[#1e3525] text-[#f5dfb0] border border-[#c89b3c]/50'
                   }`}
                 >
                   {added ? (

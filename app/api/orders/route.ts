@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { getOrders, addOrder } from '@/lib/db';
+import { getAdminSession, unauthorizedAdminResponse } from '@/lib/adminAuth';
 import { Order } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   try {
     const orders = getOrders();
     return NextResponse.json({

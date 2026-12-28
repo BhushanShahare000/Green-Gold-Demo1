@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getReviews, addReview, deleteReview } from '@/lib/db';
+import { getAdminSession, unauthorizedAdminResponse } from '@/lib/adminAuth';
 import { Review } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -47,6 +48,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
   if (!id) {

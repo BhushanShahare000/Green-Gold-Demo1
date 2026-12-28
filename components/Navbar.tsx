@@ -16,7 +16,6 @@ import {
   X,
   Sparkles,
   ChevronDown,
-  Shield,
   Layers,
   Award,
 } from 'lucide-react';
@@ -30,7 +29,19 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Product[]>([]);
+  const [cartPulse, setCartPulse] = useState(false);
+  const prevCountRef = useRef(totalItemsCount);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (totalItemsCount > prevCountRef.current) {
+      setCartPulse(true);
+      const timer = setTimeout(() => setCartPulse(false), 380);
+      prevCountRef.current = totalItemsCount;
+      return () => clearTimeout(timer);
+    }
+    prevCountRef.current = totalItemsCount;
+  }, [totalItemsCount]);
 
   useEffect(() => {
     if (searchQuery.trim().length > 1) {
@@ -59,7 +70,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-900/10 text-stone-900 shadow-sm transition-all">
+      <header className="sticky top-0 z-40 bg-[#fcfbf7]/95 backdrop-blur-md border-b border-[#e6dac3] text-[#16271b] shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-2">
             {/* Mobile menu button */}
@@ -88,13 +99,13 @@ export default function Navbar() {
                   />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="font-serif text-base sm:text-xl font-bold tracking-tight text-stone-900 flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="font-serif text-base sm:text-xl font-bold tracking-tight text-[#16271b] flex items-center gap-1.5 whitespace-nowrap">
                     GREEN GOLD
-                    <span className="hidden sm:inline-block text-[10px] font-sans font-bold tracking-widest uppercase text-amber-900 bg-amber-100 px-1.5 py-0.5 rounded border border-amber-300">
+                    <span className="hidden sm:inline-block text-[10px] font-sans font-bold tracking-widest uppercase text-[#16271b] bg-[#f5ebd4] px-1.5 py-0.5 rounded border border-[#d8c7a3]">
                       ORGANICS
                     </span>
                   </span>
-                  <span className="hidden md:block text-[10px] tracking-widest text-amber-800/90 font-semibold uppercase truncate">
+                  <span className="hidden md:block text-[10px] tracking-widest text-[#8f6a1e] font-semibold uppercase truncate">
                     Chandan &amp; Organic Herbal Botanicals
                   </span>
                 </div>
@@ -215,26 +226,20 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className="p-2 text-stone-700 hover:text-amber-800 hover:bg-amber-50 rounded-full relative transition-colors"
+                className="p-2 text-[#16271b] hover:text-[#9a7220] hover:bg-[#f7f2e8] rounded-full relative transition-all active:scale-95"
                 aria-label="View cart"
               >
                 <ShoppingBag className="w-5 h-5" />
                 {totalItemsCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-amber-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                  <span
+                    className={`absolute top-1 right-1 w-4 h-4 bg-[#16271b] text-[#f5dfb0] border border-[#c89b3c]/50 text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm transition-transform duration-300 ${
+                      cartPulse ? 'scale-125' : 'scale-100'
+                    }`}
+                  >
                     {totalItemsCount}
                   </span>
                 )}
               </button>
-
-              {/* Admin Portal Shortcut */}
-              <Link
-                href="/admin"
-                className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-stone-700 bg-amber-50 hover:bg-amber-100 hover:text-amber-900 px-3 py-1.5 rounded-full border border-amber-200/80 transition-colors shadow-sm"
-                title="Green Gold Organics Admin Panel"
-              >
-                <Shield className="w-3.5 h-3.5 text-amber-700" />
-                <span>Admin</span>
-              </Link>
             </div>
           </div>
         </div>
@@ -368,13 +373,6 @@ export default function Navbar() {
               className="block px-3 py-2 rounded-lg text-base font-semibold text-stone-900 hover:bg-amber-50"
             >
               Contact & Store
-            </Link>
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200"
-            >
-              🛡️ Admin Dashboard
             </Link>
           </div>
         )}

@@ -295,36 +295,36 @@ export default function CreativeHeroShowcase() {
   };
 
   return (
-    <div ref={heroRef} className="relative overflow-hidden bg-gradient-to-b from-[#fdfcf9] via-[#fbf7ee] to-[#f4ede0] text-stone-900 border-b border-amber-900/10">
+    <div ref={heroRef} className="relative overflow-hidden bg-gradient-to-b from-[#fcfbf7] via-[#f7f2e8] to-[#f1e9da] text-[#16271b] border-b border-[#d8c7a3]/40">
       {/* Background canvas for golden essence particles */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-70"
+        className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-60"
       />
 
       {/* Atmospheric radial sunlight glow */}
-      <div className="hero-glow-1 absolute top-0 left-1/4 w-[600px] h-[600px] bg-amber-400/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="hero-glow-2 absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="hero-glow-1 absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#c89b3c]/12 rounded-full blur-[140px] pointer-events-none" />
+      <div className="hero-glow-2 absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#2a4732]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-20">
         {/* Top Header Tag */}
         <div className="hero-top-bar flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-300/80 text-amber-900 text-xs font-bold tracking-wider shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
-            <span>SACRED MYSORE CHANDAN • 100% ETHICALLY HARVESTED</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#d8c7a3] text-[#16271b] text-[11px] font-bold tracking-widest uppercase shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#c89b3c]" />
+            <span>SACRED MYSORE CHANDAN • ETHICAL FOREST BOTANICALS</span>
           </div>
 
           {/* Cinematic Interactive Controls */}
-          <div className="flex items-center gap-2 bg-white/90 p-1.5 rounded-xl border border-amber-200/90 shadow-md backdrop-blur-md">
+          <div className="flex items-center gap-2 bg-white/90 p-1.5 rounded-xl border border-[#dfd1b5] shadow-xs backdrop-blur-md">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="p-1.5 rounded-lg text-stone-700 hover:text-amber-800 hover:bg-amber-50 transition-colors"
+              className="p-1.5 rounded-lg text-[#16271b] hover:text-[#9a7220] hover:bg-[#f7f2e8] transition-colors"
               title={isPlaying ? 'Pause Showcase' : 'Play Showcase'}
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             </button>
-            <span className="text-[11px] font-mono text-amber-900 font-semibold px-2 border-l border-amber-200">
-              SCENE 0{activeSceneIndex + 1}/03
+            <span className="text-[11px] font-mono text-[#7c5b18] font-semibold px-2 border-l border-[#e6dac3]">
+              0{activeSceneIndex + 1} / 03
             </span>
           </div>
         </div>
@@ -416,13 +416,13 @@ export default function CreativeHeroShowcase() {
                       setActiveSceneIndex(idx);
                       setIsPlaying(false);
                     }}
-                    className={`relative p-2 sm:p-3 rounded-2xl border text-left transition-all duration-300 flex items-center gap-3 overflow-hidden ${
+                    className={`relative p-2 sm:p-3 rounded-2xl border text-left transition-all duration-300 flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 overflow-hidden ${
                       isActive
-                        ? 'bg-white border-2 border-amber-500 ring-2 ring-amber-500/30 shadow-lg text-stone-900'
-                        : 'bg-white/75 border border-amber-200/80 hover:bg-white text-stone-700 shadow-sm opacity-80 hover:opacity-100'
+                        ? 'bg-white border-2 border-[#c89b3c] ring-2 ring-[#c89b3c]/25 shadow-lg text-[#16271b]'
+                        : 'bg-white/75 border border-[#e3d7be] hover:bg-white text-[#4a574d] shadow-sm opacity-85 hover:opacity-100'
                     }`}
                   >
-                    <div className="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-amber-200 bg-stone-100">
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-[#e6dac3] bg-[#f7f2e8]">
                       <Image
                         src={scene.image}
                         alt={scene.title}
@@ -445,34 +445,34 @@ export default function CreativeHeroShowcase() {
           {/* Right Column: Narrative, Sacred Attributes & 1-Click Buy */}
           <div ref={narrativeRef} className="lg:col-span-5 space-y-6">
             <div className="hero-stagger space-y-3">
-              <span className="text-xs font-bold tracking-widest uppercase text-amber-800 flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-amber-600" />
-                Vedic Heartwood Craftsmanship
+              <span className="text-xs font-bold tracking-widest uppercase text-[#8f6a1e] flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-[#c89b3c]" />
+                Heritage Heartwood Craftsmanship
               </span>
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 tracking-tight leading-[1.15]">
-                {['Awaken', 'The', 'Sacred'].map((w, i) => (
-                  <span key={i} className="inline-block overflow-hidden align-bottom mr-[0.26em]">
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-semibold text-[#16271b] tracking-tight leading-[1.08]">
+                {['Awaken', 'the', 'Sacred'].map((w, i) => (
+                  <span key={i} className="inline-block overflow-hidden align-bottom mr-[0.24em]">
                     <span className="hero-word-inner inline-block">{w}</span>
                   </span>
                 ))}
                 {['Aroma', 'of', 'Chandan'].map((w, i) => (
-                  <span key={`g-${i}`} className="inline-block overflow-hidden align-bottom mr-[0.26em]">
-                    <span className="hero-word-inner inline-block text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-amber-800">
+                  <span key={`g-${i}`} className="inline-block overflow-hidden align-bottom mr-[0.24em]">
+                    <span className="hero-word-inner inline-block italic text-[#9a7220]">
                       {w}
                     </span>
                   </span>
                 ))}
               </h1>
-              <p className="hero-scene-anim text-sm sm:text-base text-stone-700 leading-relaxed">
+              <p className="hero-scene-anim text-sm sm:text-[15px] text-[#3d4d42] leading-relaxed">
                 {currentScene.description}
               </p>
             </div>
 
             {/* Highlights List */}
-            <div className="hero-stagger space-y-2.5 pt-1">
+            <div className="hero-stagger space-y-2 pt-1">
               {currentScene.highlights.map((item, i) => (
-                <div key={i} className="hero-scene-anim flex items-center gap-2.5 text-xs text-stone-800 bg-white/95 border border-amber-200/80 p-2.5 rounded-xl shadow-sm">
-                  <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 font-bold border border-amber-300">
+                <div key={i} className="hero-scene-anim flex items-center gap-2.5 text-xs text-[#223327] bg-white/90 border border-[#e3d7be] p-2.5 rounded-xl shadow-xs">
+                  <span className="w-5 h-5 rounded-full bg-[#f5ebd4] text-[#8f6a1e] flex items-center justify-center flex-shrink-0 font-bold border border-[#d8c18b]">
                     ✓
                   </span>
                   <span className="font-medium">{item}</span>
@@ -481,24 +481,24 @@ export default function CreativeHeroShowcase() {
             </div>
 
             {/* Action Bar */}
-            <div className="hero-stagger pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="hero-stagger pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className={`flex-1 py-4 px-6 rounded-2xl font-bold text-sm tracking-wide shadow-xl transition-all duration-300 flex items-center justify-center gap-2.5 ${
+                className={`flex-1 py-4 px-6 rounded-2xl font-bold text-sm tracking-wide shadow-lg transition-all duration-300 flex items-center justify-center gap-2.5 ${
                   added
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-700 hover:to-amber-600 text-white shadow-amber-600/25'
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-[#16271b] hover:bg-[#1f3626] text-[#f5dfb0] border border-[#c89b3c]/50'
                 }`}
               >
                 {added ? (
                   <>
                     <Check className="w-5 h-5" />
-                    <span>Added to Cart!</span>
+                    <span>Added to Basket!</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-5 h-5" />
+                    <ShoppingBag className="w-5 h-5 text-[#d4af37]" />
                     <span>Add to Basket • ₹{currentScene.price}</span>
                   </>
                 )}
@@ -506,10 +506,10 @@ export default function CreativeHeroShowcase() {
 
               <Link
                 href={`/products/${currentScene.productSlug}`}
-                className="py-4 px-6 rounded-2xl font-bold text-sm text-stone-800 hover:text-amber-950 bg-white hover:bg-amber-50 border border-amber-300/90 shadow-sm transition-all flex items-center justify-center gap-2 group"
+                className="py-4 px-6 rounded-2xl font-bold text-sm text-[#16271b] hover:text-[#7c5b18] bg-white hover:bg-[#faf6ee] border border-[#d8c7a3] shadow-xs transition-all flex items-center justify-center gap-2 group"
               >
                 <span>Inspect Details</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-amber-700" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#9a7220]" />
               </Link>
             </div>
 

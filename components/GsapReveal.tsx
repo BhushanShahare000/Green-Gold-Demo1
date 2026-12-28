@@ -141,7 +141,7 @@ export function GsapScrollProgress() {
     <div className="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none bg-amber-950/10">
       <div
         ref={barRef}
-        className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 shadow-[0_0_10px_rgba(217,119,6,0.65)]"
+        className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#16271b] via-[#c89b3c] to-[#9a7220] shadow-[0_0_8px_rgba(200,155,60,0.45)]"
       />
     </div>
   );
@@ -199,7 +199,7 @@ export function GsapSplitHeading({
       ))}
       {highlightWords.map((word, idx) => (
         <span key={`h-${idx}`} className="inline-block overflow-hidden align-bottom mr-[0.26em]">
-          <span className="gsap-word-inner inline-block will-change-transform text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-amber-800">
+          <span className="gsap-word-inner inline-block will-change-transform italic text-[#9a7220]">
             {word}
           </span>
         </span>
@@ -293,17 +293,17 @@ export function GsapMarquee() {
       ref={wrapperRef}
       onMouseEnter={() => tweenRef.current?.timeScale(0.35)}
       onMouseLeave={() => tweenRef.current?.timeScale(1)}
-      className="relative overflow-hidden bg-gradient-to-r from-amber-800 via-amber-700 to-amber-800 text-amber-50 py-3 border-y border-amber-500/40 select-none shadow-sm"
+      className="relative overflow-hidden bg-[#16271b] text-[#f3e5c3] py-3 border-y border-[#c89b3c]/30 select-none shadow-sm"
     >
       <div ref={trackRef} className="flex w-max items-center will-change-transform">
         {[0, 1].map((dup) => (
           <div key={dup} className="flex items-center shrink-0">
             {items.map((label, i) => (
               <div key={`${dup}-${i}`} className="flex items-center gap-6 px-6">
-                <span className="text-[11px] font-bold tracking-[0.22em] uppercase whitespace-nowrap">
+                <span className="text-[11px] font-semibold tracking-[0.24em] uppercase whitespace-nowrap">
                   {label}
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.9)]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#c89b3c] shadow-[0_0_8px_rgba(200,155,60,0.85)]" />
               </div>
             ))}
           </div>

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getProductByIdOrSlug, updateProduct, deleteProduct } from '@/lib/db';
+import { getAdminSession, unauthorizedAdminResponse } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +27,9 @@ export async function PUT(
   request: Request,
   { params }: { params: { id: string } }
 ) {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   try {
     const body = await request.json();
     const updated = updateProduct(params.id, body);
@@ -53,6 +57,9 @@ export async function DELETE(
   request: Request,
   { params }: { params: { id: string } }
 ) {
+  if (!getAdminSession().authenticated) {
+    return unauthorizedAdminResponse();
+  }
   const deleted = deleteProduct(params.id);
   if (!deleted) {
     return NextResponse.json(

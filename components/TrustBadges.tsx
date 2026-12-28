@@ -15,7 +15,7 @@ export default function TrustBadges() {
     {
       icon: Sparkles,
       title: 'Luxury Drawer Edition',
-      description: 'Signature rigid black & gold slide-out box with satin ribbon pull.',
+      description: 'Signature rigid obsidian & gold slide-out box with satin ribbon pull.',
     },
     {
       icon: Truck,
@@ -24,13 +24,13 @@ export default function TrustBadges() {
     },
     {
       icon: ShieldCheck,
-      title: 'Green Gold Purity Guarantee',
-      description: 'Zero synthetics, zero artificial fragrances, 100% lab certified.',
+      title: 'Lab-Certified Purity',
+      description: 'Zero synthetics, zero artificial fragrances, GCMS purity tested.',
     },
   ];
 
   return (
-    <section className="bg-white/90 py-10 px-4 sm:px-6 lg:px-8 border-y border-amber-900/10 shadow-xs">
+    <section className="bg-white/95 py-10 px-4 sm:px-6 lg:px-8 border-y border-[#e6dac3]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5 text-center">
           {badges.map((badge, idx) => {
@@ -38,15 +38,15 @@ export default function TrustBadges() {
             return (
               <div
                 key={idx}
-                className="p-5 rounded-2xl bg-[#fdfcf9] border border-amber-200/80 shadow-xs hover:shadow-md hover:border-amber-400 transition-all duration-300 flex flex-col items-center"
+                className="p-5 rounded-2xl bg-[#fcfbf7] border border-[#e6dac3] shadow-xs hover:shadow-md hover:border-[#c89b3c] transition-all duration-300 flex flex-col items-center"
               >
-                <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-300/80 flex items-center justify-center text-amber-700 mb-3 shadow-xs">
+                <div className="w-11 h-11 rounded-full bg-[#f5ebd4] border border-[#d8c18b] flex items-center justify-center text-[#8f6a1e] mb-3 shadow-xs">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="font-serif text-sm font-bold text-stone-900 mb-1">
+                <h4 className="font-serif text-base font-bold text-[#16271b] mb-1">
                   {badge.title}
                 </h4>
-                <p className="text-[11px] text-stone-600 leading-relaxed">
+                <p className="text-[11px] text-[#4b594f] leading-relaxed">
                   {badge.description}
                 </p>
               </div>

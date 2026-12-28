@@ -21,6 +21,10 @@ import {
   Tag,
   CheckCircle2,
   AlertCircle,
+  Lock,
+  LogOut,
+  KeyRound,
+  Upload,
 } from 'lucide-react';
 
 interface Enquiry {
@@ -60,6 +64,25 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  // Admin Auth State
+  const [authChecking, setAuthChecking] = useState(true);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [adminEmail, setAdminEmail] = useState<string>('');
+  const [authMode, setAuthMode] = useState<'login' | 'reset'>('login');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [resetEmail, setResetEmail] = useState('');
+  const [recoveryKey, setRecoveryKey] = useState('');
+  const [resetNewPassword, setResetNewPassword] = useState('');
+  const [authSubmitting, setAuthSubmitting] = useState(false);
+  const [authFeedback, setAuthFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  // Change password modal (when logged in)
+  const [changePwOpen, setChangePwOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [nextPassword, setNextPassword] = useState('');
+  const [changingPw, setChangingPw] = useState(false);
+
   const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'community' | 'promos'>('orders');
   const [searchTerm, setSearchTerm] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState<string>('ALL');
@@ -70,6 +93,7 @@ export default function AdminPage() {
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [productForm, setProductForm] = useState(emptyProductForm);
   const [savingProduct, setSavingProduct] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const showToast = (type: 'success' | 'error', text: string) => {
     setToast({ type, text });
@@ -106,8 +130,144 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
-    fetchAllAdminData();
+    const checkSession = async () => {
+      setAuthChecking(true);
+      try {
+        const res = await fetch('/api/admin/session');
+        const data = await res.json();
+        if (data.authenticated) {
+          setAuthenticated(true);
+          setAdminEmail(data.email || '');
+          await fetchAllAdminData();
+        } else {
+          setAuthenticated(false);
+        }
+      } catch {
+        setAuthenticated(false);
+      } finally {
+        setAuthChecking(false);
+      }
+    };
+    checkSession();
   }, [fetchAllAdminData]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthSubmitting(true);
+    setAuthFeedback(null);
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setAuthenticated(true);
+        setAdminEmail(data.email || loginEmail);
+        setLoginPassword('');
+        await fetchAllAdminData();
+      } else {
+        setAuthFeedback({ type: 'error', text: data.message || 'Invalid credentials' });
+      }
+    } catch {
+      setAuthFeedback({ type: 'error', text: 'Network error signing in' });
+    } finally {
+      setAuthSubmitting(false);
+    }
+  };
+
+  const handleForgotReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthSubmitting(true);
+    setAuthFeedback(null);
+    try {
+      const res = await fetch('/api/admin/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: resetEmail,
+          recoveryKey,
+          newPassword: resetNewPassword,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setAuthFeedback({ type: 'success', text: data.message || 'Password reset! Please sign in.' });
+        setAuthMode('login');
+        setLoginEmail(resetEmail);
+        setRecoveryKey('');
+        setResetNewPassword('');
+      } else {
+        setAuthFeedback({ type: 'error', text: data.message || 'Could not reset password' });
+      }
+    } catch {
+      setAuthFeedback({ type: 'error', text: 'Network error resetting password' });
+    } finally {
+      setAuthSubmitting(false);
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setChangingPw(true);
+    try {
+      const res = await fetch('/api/admin/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword: nextPassword }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast('success', 'Password updated successfully');
+        setChangePwOpen(false);
+        setCurrentPassword('');
+        setNextPassword('');
+      } else {
+        showToast('error', data.message || 'Failed to update password');
+      }
+    } catch {
+      showToast('error', 'Network error updating password');
+    } finally {
+      setChangingPw(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    setAuthenticated(false);
+    setAdminEmail('');
+    setOrdersList([]);
+    setProductList([]);
+    setEnquiriesList([]);
+    setReviewsList([]);
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success && data.url) {
+        setProductForm((prev) => ({ ...prev, image: data.url }));
+        showToast('success', 'Product image uploaded');
+      } else {
+        showToast('error', data.message || 'Failed to upload image');
+      }
+    } catch {
+      showToast('error', 'Network error uploading image');
+    } finally {
+      setUploadingImage(false);
+      e.target.value = '';
+    }
+  };
 
   // Live KPIs computed directly from store data
   const totalRevenue = ordersList.reduce((acc, o) => acc + (o.total || 0), 0);
@@ -279,12 +439,167 @@ export default function AdminPage() {
     );
   });
 
+  if (authChecking) {
+    return (
+      <div className="min-h-[70vh] flex items-center justify-center px-4">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 border-2 border-[#c89b3c] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs font-semibold text-[#4a574d]">Verifying admin session...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!authenticated) {
+    return (
+      <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md bg-[#fcfbf7] border border-[#d8c7a3] rounded-3xl shadow-xl p-6 sm:p-8 space-y-6">
+          <div className="text-center space-y-2">
+            <div className="w-12 h-12 rounded-2xl bg-[#16271b] text-[#f5dfb0] border border-[#c89b3c]/50 flex items-center justify-center mx-auto shadow-md">
+              {authMode === 'login' ? <Lock className="w-5 h-5" /> : <KeyRound className="w-5 h-5" />}
+            </div>
+            <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-[#8f6a1e]">
+              Private Store Sanctuary
+            </span>
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#16271b]">
+              {authMode === 'login' ? 'Admin Sign In' : 'Reset Admin Password'}
+            </h1>
+            <p className="text-xs text-[#4a574d]">
+              {authMode === 'login'
+                ? 'Sign in to manage products, images, orders, and enquiries.'
+                : 'Enter your admin email and recovery key to set a new password.'}
+            </p>
+          </div>
+
+          {authFeedback && (
+            <div
+              className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 border ${
+                authFeedback.type === 'success'
+                  ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                  : 'bg-rose-50 text-rose-900 border-rose-200'
+              }`}
+            >
+              {authFeedback.type === 'success' ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+              ) : (
+                <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+              )}
+              <span>{authFeedback.text}</span>
+            </div>
+          )}
+
+          {authMode === 'login' ? (
+            <form onSubmit={handleLogin} className="space-y-4 text-xs">
+              <div>
+                <label className="block font-bold text-[#16271b] mb-1">Admin Email</label>
+                <input
+                  type="email"
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  placeholder="admin@greengoldorganics.in"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d8c7a3] bg-white text-[#16271b] focus:outline-none focus:border-[#c89b3c]"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-[#16271b] mb-1">Password</label>
+                <input
+                  type="password"
+                  required
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  placeholder="Enter admin password"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d8c7a3] bg-white text-[#16271b] focus:outline-none focus:border-[#c89b3c]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={authSubmitting}
+                className="w-full py-3 rounded-xl bg-[#16271b] hover:bg-[#1e3525] text-[#f5dfb0] border border-[#c89b3c]/50 font-bold text-xs uppercase tracking-wider shadow-md transition-all disabled:opacity-60"
+              >
+                {authSubmitting ? 'Signing in...' : 'Sign In to Admin'}
+              </button>
+              <div className="text-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode('reset');
+                    setAuthFeedback(null);
+                  }}
+                  className="text-xs font-semibold text-[#8f6a1e] hover:text-[#16271b] underline"
+                >
+                  Forgot password? Reset with recovery key
+                </button>
+              </div>
+            </form>
+          ) : (
+            <form onSubmit={handleForgotReset} className="space-y-4 text-xs">
+              <div>
+                <label className="block font-bold text-[#16271b] mb-1">Admin Email</label>
+                <input
+                  type="email"
+                  required
+                  value={resetEmail}
+                  onChange={(e) => setResetEmail(e.target.value)}
+                  placeholder="admin@greengoldorganics.in"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d8c7a3] bg-white text-[#16271b] focus:outline-none focus:border-[#c89b3c]"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-[#16271b] mb-1">Recovery Key</label>
+                <input
+                  type="text"
+                  required
+                  value={recoveryKey}
+                  onChange={(e) => setRecoveryKey(e.target.value)}
+                  placeholder="Enter ADMIN_RESET_KEY"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d8c7a3] bg-white text-[#16271b] focus:outline-none focus:border-[#c89b3c]"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-[#16271b] mb-1">New Password</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={resetNewPassword}
+                  onChange={(e) => setResetNewPassword(e.target.value)}
+                  placeholder="Minimum 6 characters"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d8c7a3] bg-white text-[#16271b] focus:outline-none focus:border-[#c89b3c]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={authSubmitting}
+                className="w-full py-3 rounded-xl bg-[#16271b] hover:bg-[#1e3525] text-[#f5dfb0] border border-[#c89b3c]/50 font-bold text-xs uppercase tracking-wider shadow-md transition-all disabled:opacity-60"
+              >
+                {authSubmitting ? 'Resetting...' : 'Reset Password'}
+              </button>
+              <div className="text-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode('login');
+                    setAuthFeedback(null);
+                  }}
+                  className="text-xs font-semibold text-[#8f6a1e] hover:text-[#16271b] underline"
+                >
+                  Back to Sign In
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed top-24 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl shadow-xl border text-xs font-bold ${
+          className={`fixed top-4 right-4 left-4 sm:left-auto z-50 flex items-center gap-2 px-4 py-3 rounded-xl shadow-xl border text-xs font-bold ${
             toast.type === 'success'
               ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
               : 'bg-rose-50 text-rose-900 border-rose-300'
@@ -318,11 +633,11 @@ export default function AdminPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto">
           <button
             type="button"
             onClick={fetchAllAdminData}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-stone-700 bg-white hover:bg-amber-50 rounded-xl border border-amber-200 shadow-xs transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 text-xs font-bold text-stone-700 bg-white hover:bg-amber-50 rounded-xl border border-amber-200 shadow-xs transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -330,14 +645,31 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={openAddProductModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 rounded-xl shadow-md transition-all"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 text-xs font-bold text-[#f5dfb0] bg-[#16271b] hover:bg-[#1e3525] border border-[#c89b3c]/50 rounded-xl shadow-md transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Add Product</span>
           </button>
+          <button
+            type="button"
+            onClick={() => setChangePwOpen(true)}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 text-xs font-bold text-[#16271b] bg-[#f7f2e8] hover:bg-[#efe6d5] rounded-xl border border-[#d8c7a3] transition-colors"
+            title={adminEmail ? `Signed in as ${adminEmail}` : 'Change Password'}
+          >
+            <KeyRound className="w-3.5 h-3.5 text-[#9a7220]" />
+            <span>Reset Password</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl border border-rose-200 transition-colors"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Sign Out</span>
+          </button>
           <Link
             href="/products"
-            className="px-4 py-2 text-xs font-bold text-amber-900 bg-amber-100 rounded-xl hover:bg-amber-200 border border-amber-300 transition-colors"
+            className="col-span-2 sm:col-span-1 text-center px-4 py-2.5 sm:py-2 text-xs font-bold text-[#16271b] bg-[#f5ebd4] rounded-xl hover:bg-[#eadab6] border border-[#d8c7a3] transition-colors"
           >
             Live Storefront &rarr;
           </Link>
@@ -893,12 +1225,38 @@ export default function AdminPage() {
                 />
               </div>
 
-              <div className="sm:col-span-2">
-                <label className="block font-bold text-stone-700 mb-1">Image Path / URL</label>
+              <div className="sm:col-span-2 space-y-2">
+                <label className="block font-bold text-stone-700">Product Image (Upload or URL)</label>
+                <div className="flex items-center gap-3 p-3 rounded-xl border border-dashed border-[#d8c7a3] bg-[#f7f2e8]/60">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#d8c7a3] bg-white flex-shrink-0">
+                    <img
+                      src={productForm.image || '/images/products/chandan-pouch.jpg'}
+                      alt="Product preview"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex-1 space-y-1.5">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#16271b] text-[#f5dfb0] text-xs font-bold cursor-pointer hover:bg-[#1e3525] transition-colors">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{uploadingImage ? 'Uploading...' : 'Upload Image File'}</span>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        onChange={handleImageUpload}
+                        disabled={uploadingImage}
+                        className="hidden"
+                      />
+                    </label>
+                    <p className="text-[10px] text-[#4a574d]">
+                      JPG, PNG, or WEBP up to 5 MB. Saved to <code>/images/products/uploads/</code>.
+                    </p>
+                  </div>
+                </div>
                 <input
                   type="text"
                   value={productForm.image}
                   onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
+                  placeholder="/images/products/uploads/..."
                   className="w-full px-3 py-2 rounded-xl border border-amber-200 focus:outline-none focus:border-amber-500"
                 />
               </div>
@@ -950,6 +1308,63 @@ export default function AdminPage() {
                 className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 shadow-md disabled:opacity-60"
               >
                 {savingProduct ? 'Saving...' : editingProductId ? 'Save Changes' : 'Create Product'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+      {/* CHANGE PASSWORD MODAL */}
+      {changePwOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <form
+            onSubmit={handleChangePassword}
+            className="bg-[#fcfbf7] rounded-3xl border border-[#d8c7a3] max-w-md w-full p-6 shadow-2xl space-y-4 text-xs"
+          >
+            <div className="flex items-center justify-between border-b border-[#e6dac3] pb-3">
+              <h3 className="font-serif text-xl font-bold text-[#16271b]">Change Admin Password</h3>
+              <button
+                type="button"
+                onClick={() => setChangePwOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-[#f7f2e8] text-stone-500"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div>
+              <label className="block font-bold text-[#16271b] mb-1">Current Password</label>
+              <input
+                type="password"
+                required
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-[#d8c7a3] bg-white focus:outline-none focus:border-[#c89b3c]"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-[#16271b] mb-1">New Password (min 6 chars)</label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={nextPassword}
+                onChange={(e) => setNextPassword(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-[#d8c7a3] bg-white focus:outline-none focus:border-[#c89b3c]"
+              />
+            </div>
+            <div className="pt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setChangePwOpen(false)}
+                className="px-4 py-2 rounded-xl font-bold text-stone-600 hover:bg-stone-100"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={changingPw}
+                className="px-5 py-2 rounded-xl font-bold bg-[#16271b] text-[#f5dfb0] border border-[#c89b3c]/50 hover:bg-[#1e3525] disabled:opacity-60"
+              >
+                {changingPw ? 'Updating...' : 'Update Password'}
               </button>
             </div>
           </form>
