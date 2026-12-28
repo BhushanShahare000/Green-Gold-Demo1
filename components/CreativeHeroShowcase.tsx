@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
-import { products } from '@/lib/data/products';
+import type { Product as StoreProduct } from '@/lib/types';
 import { gsap, useGSAP } from '@/lib/gsap';
 import {
   Sparkles,
@@ -45,7 +45,11 @@ const scenes: Scene[] = [
     productId: 'gg-03',
     description:
       'Rigid obsidian black slide-out box stamped with reflective gold foil. Includes mature sandalwood sticks, pure powder pouch, stone rubbing slab, and Kannauj rosewater.',
-    highlights: ['Bespoke Sliding Drawer with Ribbon Pull', 'Complete 4-Piece Sacred Ritual Suite', 'Karnataka Forest Origin Certificate'],
+    highlights: [
+      'Bespoke Sliding Drawer with Ribbon Pull',
+      'Complete 4-Piece Sacred Ritual Suite',
+      'Karnataka Forest Origin Certificate',
+    ],
   },
   {
     id: 'sticks',
@@ -59,7 +63,11 @@ const scenes: Scene[] = [
     productId: 'gg-02',
     description:
       'Dense, oil-rich sandalwood logs tied in artisanal bundles. Hand-cut from aged Santalum album core branches for daily rubbing on stone slab to yield fresh aromatic paste.',
-    highlights: ['Natural High Essential Oil Density', 'Zero Chemical Wax or Perfume Sprays', 'Sacred Cooling Lepam for Ajna Chakra'],
+    highlights: [
+      'Natural High Essential Oil Density',
+      'Zero Chemical Wax or Perfume Sprays',
+      'Sacred Cooling Lepam for Ajna Chakra',
+    ],
   },
   {
     id: 'pouch',
@@ -73,11 +81,15 @@ const scenes: Scene[] = [
     productId: 'gg-01',
     description:
       'Stone-ground at low temperatures to preserve volatile alpha-santalol oils. Packaged in our signature Kraft zipper pouch with viewing window to ensure farm-fresh sacred aroma.',
-    highlights: ['Single-Origin Mysore Sandalwood Heartwood', 'Resealable Airtight Ziplock Barrier', 'Sublime Skin Brightening & Sun Tan Relief'],
+    highlights: [
+      'Single-Origin Mysore Sandalwood Heartwood',
+      'Resealable Airtight Ziplock Barrier',
+      'Sublime Skin Brightening & Sun Tan Relief',
+    ],
   },
 ];
 
-export default function CreativeHeroShowcase() {
+export default function CreativeHeroShowcase({ products }: { products: StoreProduct[] }) {
   const { addItem } = useCart();
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -101,10 +113,21 @@ export default function CreativeHeroShowcase() {
         .from('.hero-stage', { scale: 0.94, y: 24, opacity: 0, duration: 0.95 }, '-=0.4')
         .from(
           '.hero-word-inner',
-          { yPercent: 115, rotateZ: 2.5, opacity: 0, stagger: 0.055, duration: 0.9, clearProps: 'transform,opacity' },
-          '-=0.7'
+          {
+            yPercent: 115,
+            rotateZ: 2.5,
+            opacity: 0,
+            stagger: 0.055,
+            duration: 0.9,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.7',
         )
-        .from('.hero-stagger', { y: 22, opacity: 0, stagger: 0.08, duration: 0.75, clearProps: 'transform,opacity' }, '-=0.55');
+        .from(
+          '.hero-stagger',
+          { y: 22, opacity: 0, stagger: 0.08, duration: 0.75, clearProps: 'transform,opacity' },
+          '-=0.55',
+        );
 
       gsap.to('.hero-seal-float', {
         y: -6,
@@ -133,7 +156,7 @@ export default function CreativeHeroShowcase() {
         scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: 1.2 },
       });
     },
-    { scope: heroRef }
+    { scope: heroRef },
   );
 
   // 3D interactive tilt on hero stage
@@ -175,18 +198,25 @@ export default function CreativeHeroShowcase() {
         gsap.fromTo(
           stageImageRef.current,
           { scale: 1.07, opacity: 0.65 },
-          { scale: 1, opacity: 1, duration: 0.85, ease: 'power2.out', clearProps: 'transform,opacity' }
+          { scale: 1, opacity: 1, duration: 0.85, ease: 'power2.out', clearProps: 'transform,opacity' },
         );
       }
       if (narrativeRef.current) {
         gsap.fromTo(
           narrativeRef.current.querySelectorAll('.hero-scene-anim'),
           { y: 12, opacity: 0.4 },
-          { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' }
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.06,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          },
         );
       }
     },
-    { scope: heroRef, dependencies: [activeSceneIndex] }
+    { scope: heroRef, dependencies: [activeSceneIndex] },
   );
 
   // Auto slide loop for cinematic video/GIF sensation
@@ -273,7 +303,7 @@ export default function CreativeHeroShowcase() {
           render();
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.05 },
     );
     observer.observe(canvas);
 
@@ -295,7 +325,10 @@ export default function CreativeHeroShowcase() {
   };
 
   return (
-    <div ref={heroRef} className="relative overflow-hidden bg-gradient-to-b from-[#fcfbf7] via-[#f7f2e8] to-[#f1e9da] text-[#16271b] border-b border-[#d8c7a3]/40">
+    <div
+      ref={heroRef}
+      className="relative overflow-hidden bg-gradient-to-b from-[#fcfbf7] via-[#f7f2e8] to-[#f1e9da] text-[#16271b] border-b border-[#d8c7a3]/40"
+    >
       {/* Background canvas for golden essence particles */}
       <canvas
         ref={canvasRef}
@@ -423,12 +456,7 @@ export default function CreativeHeroShowcase() {
                     }`}
                   >
                     <div className="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-[#e6dac3] bg-[#f7f2e8]">
-                      <Image
-                        src={scene.image}
-                        alt={scene.title}
-                        fill
-                        className="object-cover"
-                      />
+                      <Image src={scene.image} alt={scene.title} fill className="object-cover" />
                     </div>
                     <div className="min-w-0 hidden sm:block">
                       <p className="text-[10px] font-bold text-amber-800 tracking-wider uppercase truncate">
@@ -457,9 +485,7 @@ export default function CreativeHeroShowcase() {
                 ))}
                 {['Aroma', 'of', 'Chandan'].map((w, i) => (
                   <span key={`g-${i}`} className="inline-block overflow-hidden align-bottom mr-[0.24em]">
-                    <span className="hero-word-inner inline-block italic text-[#9a7220]">
-                      {w}
-                    </span>
+                    <span className="hero-word-inner inline-block italic text-[#9a7220]">{w}</span>
                   </span>
                 ))}
               </h1>
@@ -471,7 +497,10 @@ export default function CreativeHeroShowcase() {
             {/* Highlights List */}
             <div className="hero-stagger space-y-2 pt-1">
               {currentScene.highlights.map((item, i) => (
-                <div key={i} className="hero-scene-anim flex items-center gap-2.5 text-xs text-[#223327] bg-white/90 border border-[#e3d7be] p-2.5 rounded-xl shadow-xs">
+                <div
+                  key={i}
+                  className="hero-scene-anim flex items-center gap-2.5 text-xs text-[#223327] bg-white/90 border border-[#e3d7be] p-2.5 rounded-xl shadow-xs"
+                >
                   <span className="w-5 h-5 rounded-full bg-[#f5ebd4] text-[#8f6a1e] flex items-center justify-center flex-shrink-0 font-bold border border-[#d8c18b]">
                     ✓
                   </span>

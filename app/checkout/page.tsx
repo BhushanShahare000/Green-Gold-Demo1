@@ -19,7 +19,18 @@ import {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, subtotal, discount, shippingFee, total, appliedCoupon, clearCart } = useCart();
+  const {
+    items,
+    subtotal,
+    discount,
+    shippingFee,
+    total,
+    appliedCoupon,
+    couponChecking,
+    couponError,
+    removeCoupon,
+    clearCart,
+  } = useCart();
 
   const [formData, setFormData] = useState<ShippingAddress>({
     fullName: '',
@@ -74,7 +85,7 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (couponChecking || !validate()) return;
 
     setIsSubmitting(true);
 
@@ -102,15 +113,14 @@ export default function CheckoutPage() {
         clearCart();
         router.push(`/checkout/success?orderId=${data.order.id}&orderNumber=${data.order.orderNumber}`);
       } else {
+        if (data.couponError) removeCoupon();
         alert(data.message || 'Error processing order. Please try again.');
         setIsSubmitting(false);
       }
     } catch (err) {
       console.error(err);
-      // Fallback local simulated success if backend is booting
-      const fallbackOrderId = `IH-ORD-${Date.now().toString().slice(-6)}`;
-      clearCart();
-      router.push(`/checkout/success?orderId=${fallbackOrderId}&orderNumber=${fallbackOrderId}`);
+      setIsSubmitting(false);
+      alert('The order could not be confirmed. Please check your order status before retrying.');
     }
   };
 
@@ -126,7 +136,8 @@ export default function CheckoutPage() {
         </Link>
         <h1 className="font-serif text-3xl font-bold text-gray-900">Secure Express Checkout</h1>
         <p className="text-xs text-gray-500 mt-1">
-          Complete your delivery details to receive authentic Mysore Sandalwood & pure botanicals from Green Gold Organics.
+          Complete your delivery details to receive authentic Mysore Sandalwood & pure botanicals from Green
+          Gold Organics.
         </p>
       </div>
 
@@ -139,9 +150,7 @@ export default function CheckoutPage() {
               <span className="w-7 h-7 rounded-full bg-herbal-800 text-gold-200 text-xs font-bold flex items-center justify-center">
                 1
               </span>
-              <h2 className="font-serif text-lg font-bold text-gray-900">
-                Delivery Address & Contact
-              </h2>
+              <h2 className="font-serif text-lg font-bold text-gray-900">Delivery Address & Contact</h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -227,9 +236,7 @@ export default function CheckoutPage() {
 
               {/* Pincode */}
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  PIN Code *
-                </label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">PIN Code *</label>
                 <input
                   type="text"
                   required
@@ -286,9 +293,7 @@ export default function CheckoutPage() {
               <span className="w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">
                 2
               </span>
-              <h2 className="font-serif text-lg font-bold text-stone-900">
-                Payment Option
-              </h2>
+              <h2 className="font-serif text-lg font-bold text-stone-900">Payment Option</h2>
             </div>
 
             <div className="space-y-3">
@@ -397,9 +402,7 @@ export default function CheckoutPage() {
         {/* Right Column: Order Summary & Confirmation */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white rounded-3xl border border-herbal-100 p-6 shadow-sm space-y-6">
-            <h2 className="font-serif text-lg font-bold text-gray-900">
-              Review Items ({items.length})
-            </h2>
+            <h2 className="font-serif text-lg font-bold text-gray-900">Review Items ({items.length})</h2>
 
             {/* Items mini list */}
             <div className="space-y-3 max-h-60 overflow-y-auto divide-y divide-herbal-100 pr-1">
@@ -411,16 +414,12 @@ export default function CheckoutPage() {
                     className="w-12 h-12 rounded-xl object-cover border border-herbal-100 flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-gray-900 truncate">
-                      {item.product.name}
-                    </p>
+                    <p className="text-xs font-bold text-gray-900 truncate">{item.product.name}</p>
                     <p className="text-[11px] text-gray-500">
                       Qty: {item.quantity} • {item.selectedSize}
                     </p>
                   </div>
-                  <span className="text-xs font-bold text-gray-900">
-                    ₹{item.price * item.quantity}
-                  </span>
+                  <span className="text-xs font-bold text-gray-900">₹{item.price * item.quantity}</span>
                 </div>
               ))}
             </div>
@@ -454,9 +453,15 @@ export default function CheckoutPage() {
             </div>
 
             {/* Place Order CTA */}
+            {couponError && (
+              <p role="alert" className="text-rose-700 text-sm">
+                {couponError} Review your total before ordering.
+              </p>
+            )}
+            {couponChecking && <p role="status">Checking coupon…</p>}
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || couponChecking}
               className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-herbal-950 font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
@@ -476,7 +481,8 @@ export default function CheckoutPage() {
                 <span>Estimated Delivery: 3 to 5 Business Days</span>
               </div>
               <p className="text-[11px] text-gray-500">
-                Dispatched directly from Green Gold Organics Sanctuary with insured courier & SMS tracking link.
+                Dispatched directly from Green Gold Organics Sanctuary with insured courier & SMS tracking
+                link.
               </p>
             </div>
           </div>
@@ -485,4 +491,3 @@ export default function CheckoutPage() {
     </div>
   );
 }
-

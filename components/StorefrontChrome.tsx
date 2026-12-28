@@ -8,7 +8,13 @@ import CartDrawer from '@/components/CartDrawer';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import ChandanCursorAndSound from '@/components/ChandanCursorAndSound';
 
-export default function StorefrontChrome({ children }: { children: React.ReactNode }) {
+export default function StorefrontChrome({
+  children,
+  categories,
+}: {
+  children: React.ReactNode;
+  categories: { name: string; slug: string }[];
+}) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
 
@@ -23,11 +29,11 @@ export default function StorefrontChrome({ children }: { children: React.ReactNo
   return (
     <>
       <AnnouncementBar />
-      <Navbar />
+      <Navbar categories={categories} />
       <CartDrawer />
       <ChandanCursorAndSound />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer categories={categories} />
     </>
   );
 }

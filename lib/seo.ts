@@ -28,10 +28,7 @@ export function generateOrganizationJsonLd() {
       areaServed: 'IN',
       availableLanguage: ['en', 'hi', 'kn', 'mr'],
     },
-    sameAs: [
-      'https://www.instagram.com/greengoldorganics',
-      'https://www.facebook.com/greengoldorganics',
-    ],
+    sameAs: ['https://www.instagram.com/greengoldorganics', 'https://www.facebook.com/greengoldorganics'],
   };
 }
 
@@ -71,21 +68,22 @@ export function generateProductJsonLd(product: Product) {
       price: product.price,
       priceValidUntil: '2028-12-31',
       itemCondition: 'https://schema.org/NewCondition',
-      availability: product.inStock
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
+      availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       seller: {
         '@type': 'Organization',
         name: 'Green Gold Organics',
       },
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: product.rating.toString(),
-      reviewCount: product.reviewsCount.toString(),
-      bestRating: '5',
-      worstRating: '1',
-    },
+    aggregateRating:
+      product.reviewsCount > 0
+        ? {
+            '@type': 'AggregateRating',
+            ratingValue: product.rating.toString(),
+            reviewCount: product.reviewsCount.toString(),
+            bestRating: '5',
+            worstRating: '1',
+          }
+        : undefined,
   };
 }
 

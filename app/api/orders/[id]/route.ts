@@ -30,6 +30,9 @@ export async function PATCH(
   }
   try {
     const { status } = await request.json();
+    if (!['PLACED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'].includes(status)) {
+      return NextResponse.json({ success: false, message: 'Invalid order status' }, { status: 400 });
+    }
     const updated = updateOrderStatus(params.id, status);
 
     if (!updated) {

@@ -1,3 +1,8 @@
+import { defaultCoupons, type Coupon } from './couponRules';
+import { randomUUID } from 'node:crypto';
+import { posts as seedPosts } from '@/app/blog/posts';
+import type { Article } from './content';
+import type { Category } from './types';
 import fs from 'fs';
 import path from 'path';
 import { products as defaultProducts, sampleReviews as defaultReviews, categories } from './data/products';
@@ -6,7 +11,12 @@ import { Product, Order, Review } from './types';
 const DATA_DIR = path.join(process.cwd(), 'data');
 const STORE_FILE = path.join(DATA_DIR, 'store.json');
 
+import { defaultHeritage, type Heritage } from './heritage';
 interface StoreData {
+  heritage: Heritage;
+  coupons: Coupon[];
+  categories: Category[];
+  posts: Article[];
   products: Product[];
   orders: Order[];
   reviews: Review[];
@@ -25,8 +35,23 @@ interface StoreData {
   };
 }
 
+// Older stores adopt the original records once. Empty arrays represent intentional deletions.
+function defaultPosts(): Article[] {
+  return seedPosts.map((post) => ({
+    ...post,
+    id: post.slug,
+    sections: post.sections.map(([heading, text]) => [heading, text]),
+    published: true,
+    seoTitle: '',
+    seoDescription: '',
+  }));
+}
 function initialData(): StoreData {
   return {
+    coupons: defaultCoupons(),
+    categories,
+    posts: defaultPosts(),
+    heritage: defaultHeritage,
     products: defaultProducts,
     orders: [
       {
@@ -109,34 +134,27 @@ function initialData(): StoreData {
 }
 
 export function getStore(): StoreData {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(STORE_FILE)) {
-      const init = initialData();
-      fs.writeFileSync(STORE_FILE, JSON.stringify(init, null, 2), 'utf-8');
-      return init;
-    }
-    const raw = fs.readFileSync(STORE_FILE, 'utf-8');
-    return JSON.parse(raw);
-  } catch (err) {
-    console.error('Error reading store.json, using fallback in-memory data:', err);
-    return initialData();
-  }
+  if (!fs.existsSync(STORE_FILE)) return initialData();
+  // Never replace a malformed store with seed data on the next write.
+  const store: StoreData = JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));
+  store.categories ??= categories.map((c) => ({ ...c }));
+  store.posts ??= defaultPosts();
+  store.heritage ??= defaultHeritage;
+  store.coupons ??= defaultCoupons();
+  return store;
 }
 
-export function saveStore(data: StoreData): void {
+// Replace the JSON file only after the complete snapshot has been written.
+export function saveStore(data: StoreData) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const temp = STORE_FILE + '.' + randomUUID() + '.tmp';
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    fs.writeFileSync(STORE_FILE, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (err) {
-    console.error('Error saving store.json:', err);
+    fs.writeFileSync(temp, JSON.stringify(data, null, 2), 'utf8');
+    fs.renameSync(temp, STORE_FILE);
+  } finally {
+    if (fs.existsSync(temp)) fs.unlinkSync(temp);
   }
 }
-
 // Helper methods
 export function getProducts() {
   return getStore().products;
@@ -244,4 +262,3 @@ export function saveAdminAccount(admin: { email: string; passwordHash: string; u
   saveStore(store);
   return admin;
 }
-

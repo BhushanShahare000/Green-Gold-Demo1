@@ -1,3 +1,4 @@
+const { defaultCoupons, evaluateCoupon, priceOrder } = require('./lib/couponRules');
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -67,7 +68,9 @@ app.get('/api/products', (req, res) => {
   let results = [...store.products];
 
   if (category && category !== 'all') {
-    results = results.filter((p) => p.categorySlug === category || p.category.toLowerCase().includes(category.toLowerCase()));
+    results = results.filter(
+      (p) => p.categorySlug === category || p.category.toLowerCase().includes(category.toLowerCase()),
+    );
   }
 
   if (search) {
@@ -76,7 +79,7 @@ app.get('/api/products', (req, res) => {
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        (p.tags && p.tags.some((t) => t.toLowerCase().includes(q)))
+        (p.tags && p.tags.some((t) => t.toLowerCase().includes(q))),
     );
   }
 
@@ -117,21 +120,20 @@ app.get('/api/orders', (req, res) => {
 });
 
 app.post('/api/orders', (req, res) => {
-  const { items, subtotal, discount, shippingFee, total, shippingAddress, paymentMethod, couponCode } = req.body;
+  const { items, shippingAddress, paymentMethod } = req.body;
   if (!items || !items.length || !shippingAddress) {
     return res.status(400).json({ success: false, message: 'Invalid order information' });
   }
 
+  const store = readStore();
+  const priced = priceOrder(store, req.body);
+  if (priced.error)
+    return res.status(400).json({ success: false, message: priced.error, couponError: priced.couponError });
   const orderNumber = `IH-ORD-${Date.now().toString().slice(-6)}`;
   const order = {
     id: `ord-${Date.now()}`,
     orderNumber,
-    items,
-    subtotal: subtotal || total,
-    discount: discount || 0,
-    shippingFee: shippingFee || 0,
-    total,
-    couponCode: couponCode || null,
+    ...priced,
     shippingAddress,
     paymentMethod: paymentMethod || 'COD',
     paymentStatus: paymentMethod === 'COD' ? 'PENDING' : 'PAID',
@@ -140,7 +142,6 @@ app.post('/api/orders', (req, res) => {
     estimatedDelivery: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toISOString(),
   };
 
-  const store = readStore();
   store.orders.unshift(order);
   writeStore(store);
 
@@ -160,46 +161,17 @@ app.patch('/api/orders/:id', (req, res) => {
 });
 
 // 6. Coupons
-function handleCoupon(code, subtotal, res) {
-  const clean = (code || '').trim().toUpperCase();
-
-  if (clean === 'CHANDAN10' || clean === 'GOLD10' || clean === 'AYUR10') {
-    return res.json({
-      success: true,
-      code: clean,
-      discountAmount: Math.round(subtotal * 0.1),
-      message: '10% Sacred Sandalwood discount applied',
-    });
-  }
-  if ((clean === 'GOLD20' || clean === 'HERBAL20') && subtotal >= 1000) {
-    return res.json({
-      success: true,
-      code: clean,
-      discountAmount: Math.round(subtotal * 0.2),
-      message: '20% Royal Sanctuary discount applied',
-    });
-  }
-  if (clean === 'FIRST50' && subtotal >= 300) {
-    return res.json({
-      success: true,
-      code: 'FIRST50',
-      discountAmount: 50,
-      message: '₹50 Flat discount applied',
-    });
-  }
-  res.status(400).json({ success: false, message: 'Invalid or expired promo code' });
+function handleCoupon(req, res) {
+  const { code, subtotal } = req.method === 'GET' ? req.query : req.body;
+  const result = evaluateCoupon(
+    readStore().coupons ?? defaultCoupons(),
+    code,
+    typeof subtotal === 'string' ? Number(subtotal) : subtotal,
+  );
+  res.status(result.success ? 200 : 400).json(result);
 }
-
-app.get('/api/coupons', (req, res) => {
-  const { code, subtotal = 0 } = req.query;
-  handleCoupon(code, parseFloat(subtotal) || 0, res);
-});
-
-app.post('/api/coupons', (req, res) => {
-  const { code, subtotal = 0 } = req.body;
-  handleCoupon(code, subtotal, res);
-});
-
+app.get('/api/coupons', handleCoupon);
+app.post('/api/coupons', handleCoupon);
 // 7. Reviews
 app.get('/api/reviews', (req, res) => {
   const store = readStore();
@@ -252,7 +224,9 @@ app.post('/api/contact', (req, res) => {
   store.enquiries.unshift(enquiry);
   writeStore(store);
 
-  res.status(201).json({ success: true, message: 'Enquiry received by Green Gold Organics concierge team' });
+  res
+    .status(201)
+    .json({ success: true, message: 'Enquiry received by Green Gold Organics concierge team' });
 });
 
 app.listen(PORT, () => {

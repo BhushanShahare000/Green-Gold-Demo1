@@ -6,21 +6,11 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
-import { products } from '@/lib/data/products';
-import { Product } from '@/lib/types';
-import {
-  Search,
-  ShoppingBag,
-  Heart,
-  Menu,
-  X,
-  Sparkles,
-  ChevronDown,
-  Layers,
-  Award,
-} from 'lucide-react';
 
-export default function Navbar() {
+import { Product } from '@/lib/types';
+import { Search, ShoppingBag, Heart, Menu, X, Sparkles, ChevronDown, Layers, Award } from 'lucide-react';
+
+export default function Navbar({ categories }: { categories: { name: string; slug: string }[] }) {
   const router = useRouter();
   const { totalItemsCount, setIsCartOpen } = useCart();
   const { wishlistCount } = useWishlist();
@@ -43,20 +33,29 @@ export default function Navbar() {
     prevCountRef.current = totalItemsCount;
   }, [totalItemsCount]);
 
+  // Query current products without embedding the entire catalogue in the header.
   useEffect(() => {
-    if (searchQuery.trim().length > 1) {
-      const q = searchQuery.toLowerCase();
-      const results = products.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.shortDescription.toLowerCase().includes(q) ||
-          p.tags.some((t) => t.toLowerCase().includes(q))
-      );
-      setSearchResults(results.slice(0, 5));
-    } else {
-      setSearchResults([]);
-    }
+    const term = searchQuery.trim();
+    setSearchResults([]);
+    if (term.length < 2) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch('/api/products?search=' + encodeURIComponent(term), {
+          signal: controller.signal,
+        });
+        if (response.ok) {
+          const result = await response.json();
+          if (!controller.signal.aborted) setSearchResults(result.products.slice(0, 5));
+        }
+      } catch {
+        /* The full catalogue search is still available. */
+      }
+    }, 200);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [searchQuery]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -81,7 +80,11 @@ export default function Navbar() {
                 className="p-2 rounded-lg text-stone-700 hover:text-amber-800 hover:bg-amber-50 focus:outline-none"
                 aria-label="Toggle navigation menu"
               >
-                {mobileMenuOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
+                {mobileMenuOpen ? (
+                  <X className="h-5 w-5 sm:h-6 sm:w-6" />
+                ) : (
+                  <Menu className="h-5 w-5 sm:h-6 sm:w-6" />
+                )}
               </button>
             </div>
 
@@ -113,7 +116,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Navigation Links (Clean & Limited) */}
-            <nav className="hidden lg:flex items-center gap-7">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
               <Link
                 href="/"
                 className="text-sm font-semibold text-stone-700 hover:text-amber-800 transition-colors"
@@ -132,7 +135,7 @@ export default function Navbar() {
                 </Link>
 
                 {/* Dropdown Menu */}
-                <div className="absolute top-full left-0 w-72 bg-white border border-amber-200/90 rounded-2xl shadow-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="absolute top-full left-0 w-72 max-h-[70vh] overflow-y-auto bg-white border border-amber-200/90 rounded-2xl shadow-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200 z-50">
                   <Link
                     href="/products"
                     className="block px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-800 hover:bg-amber-50"
@@ -140,50 +143,37 @@ export default function Navbar() {
                     All Chandan &amp; Herbal Products &rarr;
                   </Link>
                   <div className="h-px bg-amber-100 my-1"></div>
-                  <Link
-                    href="/products?category=sandalwood-chandan"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition-colors"
-                  >
-                    <span className="text-amber-600">🪵</span> Chandan Sticks, Powder &amp; Oils
-                  </Link>
-                  <Link
-                    href="/products?category=organic-powders"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition-colors"
-                  >
-                    <span className="text-amber-600">🌿</span> Herbal Powders &amp; Ubtans
-                  </Link>
-                  <Link
-                    href="/products?category=botanical-skincare"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition-colors"
-                  >
-                    <span className="text-amber-600">✨</span> Herbal Skincare &amp; Serums
-                  </Link>
-                  <Link
-                    href="/products?category=luxury-editions"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition-colors"
-                  >
-                    <span className="text-amber-600">🎁</span> Luxury Gift Editions
-                  </Link>
-                  <Link
-                    href="/products?category=vedic-rituals"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition-colors"
-                  >
-                    <span className="text-amber-600">🪨</span> Vedic Rituals &amp; Dhoop
-                  </Link>
+                  {categories.map((c) => (
+                    <Link
+                      key={c.slug}
+                      href={'/products?category=' + c.slug}
+                      className="block px-4 py-2.5 text-sm text-stone-700 hover:bg-amber-50 hover:text-amber-900"
+                    >
+                      {c.name}
+                    </Link>
+                  ))}
                 </div>
               </div>
 
-              <Link
-                href="/products?category=organic-powders"
-                className="text-sm font-semibold text-stone-700 hover:text-amber-800 transition-colors"
-              >
-                Herbal Care
-              </Link>
+              {categories.some((c) => c.slug === 'organic-powders') && (
+                <Link
+                  href="/products?category=organic-powders"
+                  className="text-sm font-semibold text-stone-700 hover:text-amber-800 transition-colors"
+                >
+                  Herbal Care
+                </Link>
+              )}
               <Link
                 href="/about"
                 className="text-sm font-semibold text-stone-700 hover:text-amber-800 transition-colors"
               >
                 Heritage
+              </Link>
+              <Link
+                href="/blog"
+                className="text-sm font-semibold text-stone-700 hover:text-amber-800 transition-colors"
+              >
+                The Apothecary
               </Link>
               <Link
                 href="/contact"
@@ -283,17 +273,11 @@ export default function Navbar() {
                         className="w-12 h-12 rounded-lg object-cover border border-amber-200"
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-stone-900 truncate">
-                          {product.name}
-                        </p>
-                        <p className="text-xs text-amber-800 font-medium">
-                          {product.category}
-                        </p>
+                        <p className="text-sm font-semibold text-stone-900 truncate">{product.name}</p>
+                        <p className="text-xs text-amber-800 font-medium">{product.category}</p>
                       </div>
                       <div className="text-right">
-                        <span className="text-sm font-bold text-amber-700">
-                          ₹{product.price}
-                        </span>
+                        <span className="text-sm font-bold text-amber-700">₹{product.price}</span>
                         {product.originalPrice > product.price && (
                           <span className="block text-[11px] text-gray-400 line-through">
                             ₹{product.originalPrice}
@@ -317,7 +301,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-amber-200 bg-white shadow-2xl px-4 pt-4 pb-6 space-y-3">
+          <div className="lg:hidden max-h-[75vh] overflow-y-auto border-t border-amber-200 bg-white shadow-2xl px-4 pt-4 pb-6 space-y-3">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
@@ -330,42 +314,31 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-lg text-base font-bold text-amber-800 hover:bg-amber-50"
             >
-              All Green Gold Creations (14)
+              All Green Gold Creations
             </Link>
-            <Link
-              href="/products?category=sandalwood-chandan"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-amber-50 pl-6"
-            >
-              🪵 Pure Chandan Sticks & Powder
-            </Link>
-            <Link
-              href="/products?category=luxury-editions"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-amber-50 pl-6"
-            >
-              🎁 Luxury Drawer Edition Box
-            </Link>
-            <Link
-              href="/products?category=organic-powders"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-amber-50 pl-6"
-            >
-              📦 Kraft Pouch Powders & Ubtans
-            </Link>
-            <Link
-              href="/products?category=botanical-skincare"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-amber-50 pl-6"
-            >
-              ✨ Forest Aloe & Kumkumadi
-            </Link>
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                href={'/products?category=' + c.slug}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-amber-50 pl-6"
+              >
+                {c.name}
+              </Link>
+            ))}
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-lg text-base font-semibold text-stone-900 hover:bg-amber-50"
             >
               Brand Heritage & Purity
+            </Link>
+            <Link
+              href="/blog"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-base font-semibold text-stone-900 hover:bg-amber-50"
+            >
+              The Apothecary
             </Link>
             <Link
               href="/contact"

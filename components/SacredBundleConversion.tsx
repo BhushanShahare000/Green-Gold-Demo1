@@ -3,12 +3,12 @@
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
-import { products } from '@/lib/data/products';
+import type { Product as StoreProduct } from '@/lib/types';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { Sparkles, ShoppingBag, Check, ShieldCheck, Truck, Flame, Clock } from 'lucide-react';
 
-export default function SacredBundleConversion() {
-  const { addItem, setIsCartOpen } = useCart();
+export default function SacredBundleConversion({ products }: { products: StoreProduct[] }) {
+  const { addItem, setIsCartOpen, promotion } = useCart();
   const [bundleAdded, setBundleAdded] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -70,7 +70,7 @@ export default function SacredBundleConversion() {
         scrollTrigger: { trigger: '.bundle-cards-row', start: 'top bottom', end: 'bottom top', scrub: 1 },
       });
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   const handleAddBundle = () => {
@@ -98,13 +98,12 @@ export default function SacredBundleConversion() {
                 <span>MOST LOVED BY DEVOTEES • COMPLETE 3-PIECE RITUAL</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#16271b] leading-tight">
-                The Complete Mysore{' '}
-                <span className="italic text-[#9a7220]">
-                  Chandan Sanctuary Trio
-                </span>
+                The Complete Mysore <span className="italic text-[#9a7220]">Chandan Sanctuary Trio</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
-                Why choose one? Own the full sacred ritual: <strong>Pure Chandan Sticks</strong> for Agni Havan, <strong>Cold-Milled Kraft Pouch</strong> for daily skin radiance, and the <strong>Luxury Drawer Gift Box</strong> for heirloom gifting.
+                Why choose one? Own the full sacred ritual: <strong>Pure Chandan Sticks</strong> for Agni
+                Havan, <strong>Cold-Milled Kraft Pouch</strong> for daily skin radiance, and the{' '}
+                <strong>Luxury Drawer Gift Box</strong> for heirloom gifting.
               </p>
             </div>
 
@@ -121,7 +120,7 @@ export default function SacredBundleConversion() {
                 </span>
               </div>
               <span className="text-[11px] text-[#8f6a1e] font-semibold">
-                + Apply code <strong className="underline">CHANDAN10</strong> at checkout for extra 10% OFF!
+                {promotion || 'Apply your coupon in the cart'}
               </span>
             </div>
           </div>
@@ -135,12 +134,7 @@ export default function SacredBundleConversion() {
               >
                 <div>
                   <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#f7f2e8] border border-[#e6dac3] mb-4">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      className="object-cover"
-                    />
+                    <Image src={item.image} alt={item.name} fill className="object-cover" />
                     <span className="absolute top-2.5 left-2.5 bg-[#fcfbf7]/95 text-[#16271b] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#d8c7a3] shadow-xs">
                       0{idx + 1} • {idx === 0 ? 'SKIN LEPAM' : idx === 1 ? 'AGNI HAVAN' : 'ROYAL BOX'}
                     </span>

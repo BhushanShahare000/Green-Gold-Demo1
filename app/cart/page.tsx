@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
+import CouponForm from '@/components/CouponForm';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import {
@@ -10,45 +11,18 @@ import {
   ShoppingBag,
   ArrowRight,
   Truck,
-  Tag,
   ShieldCheck,
   CheckCircle2,
   Sparkles,
 } from 'lucide-react';
 
 export default function CartPage() {
-  const {
-    items,
-    removeItem,
-    updateQuantity,
-    clearCart,
-    subtotal,
-    discount,
-    appliedCoupon,
-    applyCoupon,
-    removeCoupon,
-    shippingFee,
-    total,
-  } = useCart();
-
-  const [couponCode, setCouponCode] = useState('');
-  const [couponFeedback, setCouponFeedback] = useState<{ success: boolean; message: string } | null>(
-    null
-  );
+  const { items, removeItem, updateQuantity, clearCart, subtotal, discount, shippingFee, total } =
+    useCart();
 
   const freeDeliveryThreshold = 500;
   const progressPercent = Math.min(100, Math.round((subtotal / freeDeliveryThreshold) * 100));
   const amountNeeded = Math.max(0, freeDeliveryThreshold - subtotal);
-
-  const handleApplyCoupon = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!couponCode.trim()) return;
-    const res = applyCoupon(couponCode);
-    setCouponFeedback(res);
-    if (res.success) {
-      setCouponCode('');
-    }
-  };
 
   if (items.length === 0) {
     return (
@@ -60,7 +34,8 @@ export default function CartPage() {
           Your Green Gold Basket is Empty
         </h1>
         <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">
-          You haven&apos;t added any Mysore Sandalwood or organic botanical creations yet. Explore our Chandan sticks, Kraft powder pouches, and luxury gift boxes.
+          You haven&apos;t added any Mysore Sandalwood or organic botanical creations yet. Explore our
+          Chandan sticks, Kraft powder pouches, and luxury gift boxes.
         </p>
         <div className="pt-4">
           <Link
@@ -102,7 +77,8 @@ export default function CartPage() {
             <div className="flex items-center justify-between font-medium text-amber-950">
               <span className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-amber-700" />
-                Add items worth <strong>₹{amountNeeded}</strong> more to get <strong>FREE Delivery</strong> across India!
+                Add items worth <strong>₹{amountNeeded}</strong> more to get <strong>FREE Delivery</strong>{' '}
+                across India!
               </span>
               <span>{progressPercent}%</span>
             </div>
@@ -126,7 +102,10 @@ export default function CartPage() {
         {/* Left Column: Cart Items Table */}
         <div className="lg:col-span-8 bg-white rounded-3xl border border-amber-200/80 shadow-sm divide-y divide-amber-100 overflow-hidden">
           {items.map((item) => (
-            <div key={item.id} className="p-4 sm:p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <div
+              key={item.id}
+              className="p-4 sm:p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center"
+            >
               <img
                 src={item.product.image}
                 alt={item.product.name}
@@ -205,50 +184,7 @@ export default function CartPage() {
             <h2 className="font-serif text-lg font-bold text-stone-900">Order Summary</h2>
 
             {/* Coupon Code Input */}
-            <form onSubmit={handleApplyCoupon} className="space-y-2">
-              <label className="block text-xs font-semibold text-stone-700">
-                Have a Promo Code?
-              </label>
-              <div className="flex gap-2">
-                <div className="relative flex-1">
-                  <Tag className="absolute left-3 top-2.5 w-3.5 h-3.5 text-stone-400" />
-                  <input
-                    type="text"
-                    value={couponCode}
-                    onChange={(e) => setCouponCode(e.target.value)}
-                    placeholder="Try CHANDAN10"
-                    className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-amber-200 uppercase font-semibold focus:outline-none focus:border-amber-600"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-amber-600 text-white text-xs font-bold rounded-xl hover:bg-amber-700"
-                >
-                  Apply
-                </button>
-              </div>
-              {couponFeedback && (
-                <p
-                  className={`text-[11px] font-medium ${
-                    couponFeedback.success ? 'text-emerald-700' : 'text-rose-600'
-                  }`}
-                >
-                  {couponFeedback.message}
-                </p>
-              )}
-              {appliedCoupon && (
-                <div className="flex items-center justify-between bg-amber-100/70 border border-amber-300 rounded-xl px-3 py-2 text-xs">
-                  <span className="font-bold text-amber-950">Coupon &ldquo;{appliedCoupon}&rdquo; Active</span>
-                  <button
-                    type="button"
-                    onClick={removeCoupon}
-                    className="text-rose-600 font-semibold hover:underline"
-                  >
-                    Remove
-                  </button>
-                </div>
-              )}
-            </form>
+            <CouponForm />
 
             {/* Price Calculations */}
             <div className="space-y-3 pt-2 text-xs text-stone-600 border-t border-amber-100">
@@ -298,4 +234,3 @@ export default function CartPage() {
     </div>
   );
 }
-

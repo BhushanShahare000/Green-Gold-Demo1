@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
+import CouponForm from '@/components/CouponForm';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import {
@@ -12,7 +13,6 @@ import {
   ArrowRight,
   Truck,
   Sparkles,
-  Tag,
   CheckCircle2,
 } from 'lucide-react';
 
@@ -25,15 +25,9 @@ export default function CartDrawer() {
     updateQuantity,
     subtotal,
     discount,
-    appliedCoupon,
-    applyCoupon,
-    removeCoupon,
     shippingFee,
     total,
   } = useCart();
-
-  const [couponInput, setCouponInput] = useState('');
-  const [couponMsg, setCouponMsg] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
     if (!isCartOpen) return;
@@ -52,16 +46,6 @@ export default function CartDrawer() {
   const freeDeliveryThreshold = 500;
   const progressPercent = Math.min(100, Math.round((subtotal / freeDeliveryThreshold) * 100));
   const amountNeeded = Math.max(0, freeDeliveryThreshold - subtotal);
-
-  const handleApplyCoupon = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!couponInput.trim()) return;
-    const res = applyCoupon(couponInput);
-    setCouponMsg(res);
-    if (res.success) {
-      setCouponInput('');
-    }
-  };
 
   return (
     <div
@@ -88,9 +72,7 @@ export default function CartDrawer() {
           <div className="p-4 sm:p-5 border-b border-[#e6dac3] flex items-center justify-between bg-[#f7f2e8]">
             <div className="flex items-center gap-2.5">
               <ShoppingBag className="w-5 h-5 text-[#9a7220]" />
-              <h2 className="font-serif text-xl font-bold text-[#16271b]">
-                Green Gold Basket
-              </h2>
+              <h2 className="font-serif text-xl font-bold text-[#16271b]">Green Gold Basket</h2>
               <span className="text-xs bg-[#16271b] text-[#f5dfb0] font-bold px-2.5 py-0.5 rounded-full border border-[#c89b3c]/40">
                 {items.reduce((sum, i) => sum + i.quantity, 0)}
               </span>
@@ -138,11 +120,10 @@ export default function CartDrawer() {
                 <div className="w-16 h-16 rounded-full bg-[#f7f2e8] border border-[#e3d7be] flex items-center justify-center text-[#9a7220] mb-4">
                   <ShoppingBag className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-[#16271b]">
-                  Your basket is empty
-                </h3>
+                <h3 className="font-serif text-xl font-bold text-[#16271b]">Your basket is empty</h3>
                 <p className="text-xs text-[#4a574d] mt-1.5 max-w-xs leading-relaxed">
-                  Discover pure Mysore Chandan powders, sacred heartwood sticks, and organic herbal botanicals.
+                  Discover pure Mysore Chandan powders, sacred heartwood sticks, and organic herbal
+                  botanicals.
                 </p>
                 <Link
                   href="/products"
@@ -162,9 +143,7 @@ export default function CartDrawer() {
                     className="w-16 h-16 rounded-xl object-cover border border-[#e6dac3] bg-[#f7f2e8] flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-xs font-bold text-[#16271b] truncate">
-                      {item.product.name}
-                    </h4>
+                    <h4 className="text-xs font-bold text-[#16271b] truncate">{item.product.name}</h4>
                     <span className="inline-block mt-0.5 text-[11px] text-[#8f6a1e] font-medium bg-[#f7f2e8] border border-[#e6dac3] px-1.5 py-0.5 rounded">
                       Size: {item.selectedSize}
                     </span>
@@ -182,9 +161,7 @@ export default function CartDrawer() {
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="px-2.5 text-xs font-bold text-[#16271b]">
-                          {item.quantity}
-                        </span>
+                        <span className="px-2.5 text-xs font-bold text-[#16271b]">{item.quantity}</span>
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
@@ -213,49 +190,7 @@ export default function CartDrawer() {
           {items.length > 0 && (
             <div className="p-4 sm:p-5 border-t border-[#e6dac3] bg-[#f7f2e8]/80 space-y-3">
               {/* Promo Coupon Form */}
-              <form onSubmit={handleApplyCoupon} className="space-y-1.5">
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <Tag className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-[#8f6a1e]" />
-                    <input
-                      type="text"
-                      value={couponInput}
-                      onChange={(e) => setCouponInput(e.target.value)}
-                      placeholder="Coupon: CHANDAN10"
-                      className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#d8c7a3] bg-white text-[#16271b] focus:outline-none focus:border-[#c89b3c] uppercase font-medium"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="px-3.5 py-1.5 bg-[#16271b] text-[#f5dfb0] hover:bg-[#1e3525] border border-[#c89b3c]/40 rounded-lg text-xs font-semibold transition-colors"
-                  >
-                    Apply
-                  </button>
-                </div>
-                {couponMsg && (
-                  <p
-                    className={`text-[11px] font-medium ${
-                      couponMsg.success ? 'text-[#2f5b3a]' : 'text-rose-600'
-                    }`}
-                  >
-                    {couponMsg.message}
-                  </p>
-                )}
-                {appliedCoupon && (
-                  <div className="flex items-center justify-between bg-[#f5ebd4] border border-[#d8c7a3] rounded-lg px-2.5 py-1 text-xs">
-                    <span className="font-semibold text-[#16271b]">
-                      Code: {appliedCoupon} applied
-                    </span>
-                    <button
-                      type="button"
-                      onClick={removeCoupon}
-                      className="text-xs text-rose-700 font-medium hover:underline"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                )}
-              </form>
+              <CouponForm />
 
               {/* Price Breakdown */}
               <div className="space-y-1 text-xs text-[#4a574d] pt-1">
@@ -310,4 +245,3 @@ export default function CartDrawer() {
     </div>
   );
 }
-

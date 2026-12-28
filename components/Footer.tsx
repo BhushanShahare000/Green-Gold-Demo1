@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, Award, ShieldCheck } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ categories }: { categories: { name: string; slug: string }[] }) {
   return (
     <footer className="bg-[#0f1f14] text-amber-100/80 pt-16 pb-12 border-t-2 border-amber-600/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,7 +32,10 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-xs text-amber-100/70 leading-relaxed max-w-sm">
-              Green Gold Organics is dedicated to preserving the sacred heritage of authentic Mysore Sandalwood (*Santalum album*). We harvest mature, fragrant heartwood to create pure Chandan sticks, cold-milled powders in hermetic Kraft pouches, and heirloom luxury sliding drawer gift sets.
+              Green Gold Organics is dedicated to preserving the sacred heritage of authentic Mysore
+              Sandalwood (*Santalum album*). We harvest mature, fragrant heartwood to create pure Chandan
+              sticks, cold-milled powders in hermetic Kraft pouches, and heirloom luxury sliding drawer gift
+              sets.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4 text-amber-300 text-xs font-semibold">
               <span className="flex items-center gap-1.5">
@@ -101,46 +104,16 @@ export default function Footer() {
               Botanical Sanctum
             </h4>
             <ul className="space-y-2.5 text-xs">
-              <li>
-                <Link
-                  href="/products?category=botanical-skincare"
-                  className="hover:text-amber-300 transition-colors"
-                >
-                  Kumkumadi & Royal Saffron
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products?category=organic-powders"
-                  className="hover:text-amber-300 transition-colors"
-                >
-                  Forest Ubtans & Kasturi Manjal
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products?category=vedic-rituals"
-                  className="hover:text-amber-300 transition-colors"
-                >
-                  Natural Stone Sahana Slabs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products?category=vedic-rituals"
-                  className="hover:text-amber-300 transition-colors"
-                >
-                  Temple Havan Chandan Samidha
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products?category=luxury-editions"
-                  className="hover:text-amber-300 transition-colors"
-                >
-                  Royal Wedding & Festive Hampers
-                </Link>
-              </li>
+              {categories.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={'/products?category=' + c.slug}
+                    className="hover:text-amber-300 transition-colors"
+                  >
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -164,7 +137,10 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <a href="mailto:care@greengoldorganics.in" className="hover:text-amber-300 transition-colors">
+                <a
+                  href="mailto:care@greengoldorganics.in"
+                  className="hover:text-amber-300 transition-colors"
+                >
                   care@greengoldorganics.in
                 </a>
               </li>
@@ -174,7 +150,8 @@ export default function Footer() {
                     🌿 Ethical Harvesting Pledge
                   </p>
                   <p className="text-[10px] text-amber-100/70">
-                    Sustainably managed Karnataka forest plantations with government transit permits and zero synthetic dilution.
+                    Sustainably managed Karnataka forest plantations with government transit permits and
+                    zero synthetic dilution.
                   </p>
                 </div>
               </li>
@@ -185,11 +162,15 @@ export default function Footer() {
         {/* Bottom copyright row */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-200/60 text-center sm:text-left">
           <p>
-            &copy; {new Date().getFullYear()} Green Gold Organics. All rights reserved. Pure Mysore Sandalwood & Forest Botanicals.
+            &copy; {new Date().getFullYear()} Green Gold Organics. All rights reserved. Pure Mysore
+            Sandalwood & Forest Botanicals.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/about" className="hover:text-amber-300 transition-colors">
               Purity Guarantee
+            </Link>
+            <Link href="/blog" className="hover:text-amber-300 transition-colors">
+              The Apothecary
             </Link>
             <Link href="/contact" className="hover:text-amber-300 transition-colors">
               Corporate Gifting

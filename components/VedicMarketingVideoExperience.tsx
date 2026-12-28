@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import { products } from '@/lib/data/products';
+import type { Product as StoreProduct } from '@/lib/types';
 import { gsap, useGSAP } from '@/lib/gsap';
 import {
   Flame,
@@ -55,7 +55,8 @@ const scenes: Record<VideoMode, VideoSceneConfig> = {
     headline: 'Sacred Sandalwood Sticks Offered in Agni',
     tagline: 'When genuine Mysore heartwood meets the sacred flame, divine vibrations awaken.',
     verse: 'ॐ अग्नये स्वाहा । इदम् अग्नये इदम् न मम ॥',
-    verseMeaning: '“Unto the sacred fire we offer pure Chandan heartwood. May it dispel all darkness and purify the atmosphere.”',
+    verseMeaning:
+      '“Unto the sacred fire we offer pure Chandan heartwood. May it dispel all darkness and purify the atmosphere.”',
     description:
       'In Vedic Yajna traditions, raw Mysore Sandalwood sticks (*Chandan Lakdi*) are the supreme Samidha wood. As the stick gently burns in the holy Agni, its dense native santalols release a white, deeply aromatic, non-toxic smoke that neutralizes airborne pathogens, dispels stagnant negative energies, and instills meditative tranquility throughout the space.',
     scienceNote:
@@ -81,7 +82,8 @@ const scenes: Record<VideoMode, VideoSceneConfig> = {
     headline: 'Pure Cold-Milled Chandan Powder for Radiant Skin',
     tagline: 'Quenches inflammatory heat, dissolves pigmentation, and bestows a golden bridal glow.',
     verse: 'चन्दनं शीतलं रूक्षं तिक्तं पित्तकफापहम् । दाहपित्तप्रशमनं वर्ण्यं दुर्गन्धनाशनम् ॥',
-    verseMeaning: '“Chandan is naturally cooling, soothes internal heat, purifies the complexion, and imparts an ethereal golden luster.” — Charaka Samhita',
+    verseMeaning:
+      '“Chandan is naturally cooling, soothes internal heat, purifies the complexion, and imparts an ethereal golden luster.” — Charaka Samhita',
     description:
       'Green Gold Organics Chandan Powder is stone-ground at low friction temperatures from pure Mysore heartwood. Packed in our airtight Kraft pouch with aroma-lock seal, it transforms with a few drops of rose hydrosol or chilled milk into a velvet cooling lepam. It targets stubborn sun tan, acne scars, open pores, and hyperpigmentation while wrapping the skin in calming luxury.',
     scienceNote:
@@ -107,7 +109,8 @@ const scenes: Record<VideoMode, VideoSceneConfig> = {
     headline: 'The Art of Rubbing Fresh Chandan on Natural Stone',
     tagline: 'Zero preservatives. 100% fresh, live bio-active cooling paste ground by your own hands.',
     verse: 'शिलायां जलमिश्रितं घृष्ट्वा चन्दनं लेपनं शुभम् ॥',
-    verseMeaning: '“Grating the sacred wood stick on stone with pure water yields the auspicious divine lepa.”',
+    verseMeaning:
+      '“Grating the sacred wood stick on stone with pure water yields the auspicious divine lepa.”',
     description:
       'Nothing matches the freshness of rubbing a genuine sandalwood stick on a volcanic stone Sahana. The natural crystalline micro-texture grates the heartwood fibers smoothly without heat, emulsifying pure essential oils directly into the water drops to form a silky, golden-brown paste within 90 seconds.',
     scienceNote:
@@ -133,7 +136,8 @@ const scenes: Record<VideoMode, VideoSceneConfig> = {
     headline: 'The Sliding Drawer Reveal Experience',
     tagline: 'High-gloss noir, hot-stamped gold foil calligraphy, and a satin ribbon pull.',
     verse: 'सत्यं शिवं सुन्दरम् — श्रेष्ठं चन्दनं राजयोग्यम् ॥',
-    verseMeaning: '“True, Auspicious, Beautiful — The supreme sandalwood fit for royalty and sacred ceremonies.”',
+    verseMeaning:
+      '“True, Auspicious, Beautiful — The supreme sandalwood fit for royalty and sacred ceremonies.”',
     description:
       'Crafted for weddings, corporate royalty, and connoisseurs. Pull the black grosgrain satin ribbon to slide open the velvet-lined tray revealing handpicked mature Sandalwood sticks, our 50g Kraft powder pouch, a carved stone rubbing slab, and Kannauj rose hydrosol. An unforgettable tactile unboxing experience.',
     scienceNote:
@@ -154,7 +158,7 @@ const scenes: Record<VideoMode, VideoSceneConfig> = {
   },
 };
 
-export default function VedicMarketingVideoExperience() {
+export default function VedicMarketingVideoExperience({ products }: { products: StoreProduct[] }) {
   const { addItem } = useCart();
   const [activeMode, setActiveMode] = useState<VideoMode>('havan');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -212,7 +216,7 @@ export default function VedicMarketingVideoExperience() {
         },
       });
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   // GSAP Mode Switch transition
@@ -227,18 +231,25 @@ export default function VedicMarketingVideoExperience() {
         gsap.fromTo(
           videoStageImageRef.current,
           { scale: 1.06, opacity: 0.7 },
-          { scale: 1, opacity: 1, duration: 0.75, ease: 'power2.out', clearProps: 'transform,opacity' }
+          { scale: 1, opacity: 1, duration: 0.75, ease: 'power2.out', clearProps: 'transform,opacity' },
         );
       }
       if (infoPanelRef.current) {
         gsap.fromTo(
           infoPanelRef.current.children,
           { y: 12, opacity: 0.45 },
-          { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.05,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          },
         );
       }
     },
-    { scope: sectionRef, dependencies: [activeMode] }
+    { scope: sectionRef, dependencies: [activeMode] },
   );
 
   // Video progress timer loop (lightweight interval instead of 60fps setState)
@@ -380,7 +391,7 @@ export default function VedicMarketingVideoExperience() {
           render();
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.05 },
     );
     observer.observe(canvas);
 
@@ -407,17 +418,20 @@ export default function VedicMarketingVideoExperience() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-14 sm:py-20 bg-gradient-to-b from-[#fbf8f0] via-[#f7f2e6] to-[#ede4d4] text-stone-900 border-y border-amber-900/10 overflow-hidden shadow-sm">
+    <section
+      ref={sectionRef}
+      className="relative py-14 sm:py-20 bg-gradient-to-b from-[#fbf8f0] via-[#f7f2e6] to-[#ede4d4] text-stone-900 border-y border-amber-900/10 overflow-hidden shadow-sm"
+    >
       {/* Dynamic ambient lighting according to current mode */}
       <div
         className={`absolute -top-32 left-1/3 w-[650px] h-[650px] rounded-full blur-[160px] pointer-events-none transition-all duration-1000 ${
           activeMode === 'havan'
             ? 'bg-amber-400/20'
             : activeMode === 'skin'
-            ? 'bg-amber-300/20'
-            : activeMode === 'grind'
-            ? 'bg-emerald-400/15'
-            : 'bg-amber-500/20'
+              ? 'bg-amber-300/20'
+              : activeMode === 'grind'
+                ? 'bg-emerald-400/15'
+                : 'bg-amber-500/20'
         }`}
       />
 
@@ -431,12 +445,12 @@ export default function VedicMarketingVideoExperience() {
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#16271b] tracking-tight leading-[1.15]">
               Fire in Agni for Havan •{' '}
-              <span className="italic text-[#9a7220]">
-                Gold on Skin for Radiance
-              </span>
+              <span className="italic text-[#9a7220]">Gold on Skin for Radiance</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
-              Explore how authentic Sandalwood serves two eternal purposes: pure sticks offered in sacred Yajna flames to purify the universe, and stone-milled powder applied to the skin for celestial cooling and golden glow.
+              Explore how authentic Sandalwood serves two eternal purposes: pure sticks offered in sacred
+              Yajna flames to purify the universe, and stone-milled powder applied to the skin for celestial
+              cooling and golden glow.
             </p>
           </div>
 
@@ -453,7 +467,9 @@ export default function VedicMarketingVideoExperience() {
                   : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Flame className={`w-4 h-4 ${activeMode === 'havan' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
+              <Flame
+                className={`w-4 h-4 ${activeMode === 'havan' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`}
+              />
               <span>Agni Havan (Fire)</span>
             </button>
 
@@ -468,7 +484,9 @@ export default function VedicMarketingVideoExperience() {
                   : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Sparkles className={`w-4 h-4 ${activeMode === 'skin' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
+              <Sparkles
+                className={`w-4 h-4 ${activeMode === 'skin' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`}
+              />
               <span>Skin Glow (Face Lepam)</span>
             </button>
 
@@ -483,7 +501,9 @@ export default function VedicMarketingVideoExperience() {
                   : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Droplets className={`w-4 h-4 ${activeMode === 'grind' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
+              <Droplets
+                className={`w-4 h-4 ${activeMode === 'grind' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`}
+              />
               <span>Stone Grinding</span>
             </button>
 
@@ -498,7 +518,9 @@ export default function VedicMarketingVideoExperience() {
                   : 'text-[#4a574d] hover:text-[#16271b] hover:bg-[#f7f2e8]'
               }`}
             >
-              <Layers className={`w-4 h-4 ${activeMode === 'unbox' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`} />
+              <Layers
+                className={`w-4 h-4 ${activeMode === 'unbox' ? 'text-[#c89b3c]' : 'text-[#8f6a1e]'}`}
+              />
               <span>Luxury Drawer Box</span>
             </button>
           </div>
@@ -526,28 +548,23 @@ export default function VedicMarketingVideoExperience() {
                     activeMode === 'havan'
                       ? 'bg-gradient-to-t from-stone-950/80 via-orange-950/20 to-black/20'
                       : activeMode === 'skin'
-                      ? 'bg-gradient-to-t from-stone-950/80 via-amber-950/20 to-black/20'
-                      : activeMode === 'grind'
-                      ? 'bg-gradient-to-t from-stone-950/80 via-emerald-950/20 to-black/20'
-                      : 'bg-gradient-to-t from-stone-950/80 via-black/20 to-black/30'
+                        ? 'bg-gradient-to-t from-stone-950/80 via-amber-950/20 to-black/20'
+                        : activeMode === 'grind'
+                          ? 'bg-gradient-to-t from-stone-950/80 via-emerald-950/20 to-black/20'
+                          : 'bg-gradient-to-t from-stone-950/80 via-black/20 to-black/30'
                   }`}
                 />
               </div>
 
               {/* Interactive Canvas Overlay for Fire Sparks / Smoke / Glow */}
-              <canvas
-                ref={canvasRef}
-                className="absolute inset-0 w-full h-full pointer-events-none z-10"
-              />
+              <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-10" />
 
               {/* Interactive Offering Animation Flash */}
               {interactiveOfferingActive && (
                 <div className="absolute inset-0 z-30 flex items-center justify-center bg-orange-600/30 backdrop-blur-xs animate-fadeIn">
                   <div className="p-6 rounded-2xl bg-white/95 border-2 border-amber-500 text-center space-y-2 shadow-2xl">
                     <Flame className="w-10 h-10 text-orange-600 mx-auto animate-bounce" />
-                    <p className="font-serif text-lg font-bold text-stone-900">
-                      स्वाहा ! इदम् अग्नये इदम् न मम
-                    </p>
+                    <p className="font-serif text-lg font-bold text-stone-900">स्वाहा ! इदम् अग्नये इदम् न मम</p>
                     <p className="text-xs text-amber-800 font-semibold">
                       Sandalwood offered to Agni • Sacred aroma dispersing
                     </p>
@@ -597,8 +614,8 @@ export default function VedicMarketingVideoExperience() {
                       {activeMode === 'havan'
                         ? '🔥 Fire Embers Active'
                         : activeMode === 'skin'
-                        ? '✨ Golden Shimmer Active'
-                        : '🪨 Grinding Action Active'}
+                          ? '✨ Golden Shimmer Active'
+                          : '🪨 Grinding Action Active'}
                     </span>
                   </div>
 
@@ -644,7 +661,10 @@ export default function VedicMarketingVideoExperience() {
           </div>
 
           {/* Right Column: Narrative, Scientific Purity, and 1-Click Purchase */}
-          <div ref={infoPanelRef} className="vedic-video-panel lg:col-span-5 bg-white/95 border border-amber-200/90 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+          <div
+            ref={infoPanelRef}
+            className="vedic-video-panel lg:col-span-5 bg-white/95 border border-amber-200/90 rounded-3xl p-6 sm:p-8 shadow-md space-y-6"
+          >
             <div className="space-y-3">
               <span className="text-xs font-bold tracking-widest uppercase text-amber-800 flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-amber-600" />
@@ -664,9 +684,7 @@ export default function VedicMarketingVideoExperience() {
                 <ShieldCheck className="w-4 h-4 text-[#2f5b3a]" />
                 Laboratory Purity Evidence
               </p>
-              <p className="text-xs text-[#4a574d] leading-relaxed">
-                {activeConfig.scienceNote}
-              </p>
+              <p className="text-xs text-[#4a574d] leading-relaxed">{activeConfig.scienceNote}</p>
             </div>
 
             {/* Steps in Ritual */}
@@ -698,9 +716,7 @@ export default function VedicMarketingVideoExperience() {
                       {activeConfig.productName}
                     </h4>
                     <div className="flex items-baseline gap-2 mt-0.5">
-                      <span className="text-base font-bold text-[#16271b]">
-                        ₹{activeConfig.price}
-                      </span>
+                      <span className="text-base font-bold text-[#16271b]">₹{activeConfig.price}</span>
                       <span className="text-xs text-stone-400 line-through">
                         ₹{activeConfig.originalPrice}
                       </span>
@@ -737,4 +753,3 @@ export default function VedicMarketingVideoExperience() {
     </section>
   );
 }
-

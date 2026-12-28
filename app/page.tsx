@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { products, categories, sampleReviews } from '@/lib/data/products';
+import { sampleReviews } from '@/lib/data/products';
+import { getStore } from '@/lib/db';
+import { countedCategories } from '@/lib/contentStore';
+export const dynamic = 'force-dynamic';
 import ProductCard from '@/components/ProductCard';
 import TrustBadges from '@/components/TrustBadges';
 import NewsletterForm from '@/components/NewsletterForm';
@@ -18,16 +21,12 @@ import {
   GsapParallax,
   GsapMarquee,
 } from '@/components/GsapReveal';
-import {
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Star,
-  Award,
-} from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, CheckCircle2, Star, Award } from 'lucide-react';
 
 export default function HomePage() {
+  const store = getStore();
+  const products = store.products;
+  const categories = countedCategories(store);
   const bestSellers = products.filter((p) => p.bestSeller || p.featured).slice(0, 8);
 
   return (
@@ -35,7 +34,7 @@ export default function HomePage() {
       <GsapScrollProgress />
 
       {/* 1. CREATIVE VIDEO / GIF CINEMATIC HERO SHOWCASE */}
-      <CreativeHeroShowcase />
+      <CreativeHeroShowcase products={products} />
 
       {/* GSAP INFINITE BOTANICAL MARQUEE */}
       <div className="-mt-12 sm:-mt-20">
@@ -57,7 +56,8 @@ export default function HomePage() {
               Featured Chandan &amp; <span className="italic text-[#9a7220]">Herbal Creations</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#4a574d] mt-1">
-              Authentic Sandalwood powder pouches, genuine heartwood sticks, and luxury sliding drawer boxes.
+              Authentic Sandalwood powder pouches, genuine heartwood sticks, and luxury sliding drawer
+              boxes.
             </p>
           </div>
 
@@ -78,16 +78,16 @@ export default function HomePage() {
       </section>
 
       {/* 4. SIGNATURE PARALLAX SHOWCASE */}
-      <ChandanParallaxStory />
+      <ChandanParallaxStory products={products} />
 
       {/* 5. HIGH-CONVERSION RITUAL TRIO BUNDLE */}
-      <SacredBundleConversion />
+      <SacredBundleConversion products={products} />
 
       {/* 6. VEDIC MARKETING VIDEO EXPERIENCE (Sticks in Fire for Havan vs. Powder for Skin Radiance) */}
-      <VedicMarketingVideoExperience />
+      <VedicMarketingVideoExperience products={products} />
 
       {/* 7. CHANDAN DUALITY MARKETING (Twin Realms: Sacred Agni vs. Skin Glow) */}
-      <ChandanDualityMarketing />
+      <ChandanDualityMarketing products={products} />
 
       {/* 8. CATEGORIES GRID */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,7 +101,8 @@ export default function HomePage() {
             className="mt-1 font-serif text-2xl sm:text-4xl font-semibold text-[#16271b]"
           />
           <p className="mt-2 text-xs sm:text-sm text-[#4a574d]">
-            From wild Mysore Sandalwood logs to single-origin Kraft herbal pouches and heirloom collector boxes.
+            From wild Mysore Sandalwood logs to single-origin Kraft herbal pouches and heirloom collector
+            boxes.
           </p>
         </GsapReveal>
 
@@ -125,9 +126,7 @@ export default function HomePage() {
                 <h3 className="font-serif text-xs font-bold text-[#16271b] group-hover:text-[#9a7220] transition-colors truncate">
                   {cat.name}
                 </h3>
-                <span className="text-[10px] text-[#5c685e] font-medium">
-                  {cat.itemCount} Items
-                </span>
+                <span className="text-[10px] text-[#5c685e] font-medium">{cat.itemCount} Items</span>
               </div>
             </Link>
           ))}
@@ -139,7 +138,10 @@ export default function HomePage() {
 
       {/* 8. BRAND STORY & PACKAGING HERITAGE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <GsapReveal direction="scale" className="rounded-3xl bg-gradient-to-br from-amber-50 via-white to-amber-100/50 text-stone-900 border-2 border-amber-300 p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-xl">
+        <GsapReveal
+          direction="scale"
+          className="rounded-3xl bg-gradient-to-br from-amber-50 via-white to-amber-100/50 text-stone-900 border-2 border-amber-300 p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-xl"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-bold shadow-sm">
@@ -155,26 +157,32 @@ export default function HomePage() {
               </h2>
 
               <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                Known in Sanskrit as <em>Chandana</em> and revered in the Rig Veda as the coolest and most sublime of all sacred woods, genuine Mysore Sandalwood (*Santalum album*) is nature’s rare treasure. At <strong>Green Gold Organics</strong>, we protect this sacred botanical by partnering with state-permitted, ethically regenerated forest reserves in Karnataka.
+                Known in Sanskrit as <em>Chandana</em> and revered in the Rig Veda as the coolest and most
+                sublime of all sacred woods, genuine Mysore Sandalwood (*Santalum album*) is nature’s rare
+                treasure. At <strong>Green Gold Organics</strong>, we protect this sacred botanical by
+                partnering with state-permitted, ethically regenerated forest reserves in Karnataka.
               </p>
 
               <div className="space-y-3 pt-2">
                 <div className="flex items-start gap-3 text-xs text-stone-800 bg-white/90 p-3 rounded-xl border border-amber-200 shadow-sm">
                   <CheckCircle2 className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>25+ Year Old Heartwood:</strong> We never harvest premature sapwood. Only dense heartwood with &gt;90% natural santalol oil is selected.
+                    <strong>25+ Year Old Heartwood:</strong> We never harvest premature sapwood. Only dense
+                    heartwood with &gt;90% natural santalol oil is selected.
                   </span>
                 </div>
                 <div className="flex items-start gap-3 text-xs text-stone-800 bg-white/90 p-3 rounded-xl border border-amber-200 shadow-sm">
                   <CheckCircle2 className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Eco-Kraft Barrier Packaging:</strong> Our Kraft paper pouches prevent UV photon degradation, ensuring the sacred aroma remains fresh for years.
+                    <strong>Eco-Kraft Barrier Packaging:</strong> Our Kraft paper pouches prevent UV photon
+                    degradation, ensuring the sacred aroma remains fresh for years.
                   </span>
                 </div>
                 <div className="flex items-start gap-3 text-xs text-stone-800 bg-white/90 p-3 rounded-xl border border-amber-200 shadow-sm">
                   <CheckCircle2 className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Luxury Presentation:</strong> The Collector’s Drawer Box is crafted with glossy obsidian card and hot-stamped gold foil for unforgettable gifting.
+                    <strong>Luxury Presentation:</strong> The Collector’s Drawer Box is crafted with glossy
+                    obsidian card and hot-stamped gold foil for unforgettable gifting.
                   </span>
                 </div>
               </div>
@@ -255,7 +263,8 @@ export default function HomePage() {
             className="mt-1 font-serif text-2xl sm:text-4xl font-semibold text-[#16271b]"
           />
           <p className="mt-2 text-xs sm:text-sm text-[#4a574d]">
-            Real experiences from Ayurvedic practitioners, temples, and luxury skincare devotees across India.
+            Real experiences from Ayurvedic practitioners, temples, and luxury skincare devotees across
+            India.
           </p>
         </GsapReveal>
 
@@ -276,9 +285,7 @@ export default function HomePage() {
                     &ldquo;{rev.title}&rdquo;
                   </h4>
                 )}
-                <p className="text-xs text-[#4a574d] leading-relaxed italic">
-                  &ldquo;{rev.comment}&rdquo;
-                </p>
+                <p className="text-xs text-[#4a574d] leading-relaxed italic">&ldquo;{rev.comment}&rdquo;</p>
               </div>
 
               <div className="mt-5 pt-4 border-t border-[#e6dac3] flex items-center justify-between">
@@ -300,16 +307,20 @@ export default function HomePage() {
 
       {/* 10. NEWSLETTER & VIP SANCTUARY */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <GsapReveal direction="up" className="rounded-3xl bg-gradient-to-r from-[#f7f2e8] via-[#fcfbf7] to-[#f1e9da] p-8 sm:p-12 text-center text-[#16271b] border border-[#d8c7a3] shadow-lg">
+        <GsapReveal
+          direction="up"
+          className="rounded-3xl bg-gradient-to-r from-[#f7f2e8] via-[#fcfbf7] to-[#f1e9da] p-8 sm:p-12 text-center text-[#16271b] border border-[#d8c7a3] shadow-lg"
+        >
           <div className="max-w-2xl mx-auto space-y-4">
             <span className="text-xs font-bold tracking-widest text-[#8f6a1e] uppercase">
               JOIN THE ROYAL SANCTUARY
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#16271b]">
-              Receive 10% Off Your First <span className="italic text-[#9a7220]">Sandalwood</span> Order
+              Discover Our <span className="italic text-[#9a7220]">Sandalwood</span> Offers
             </h2>
             <p className="text-xs sm:text-sm text-[#4a574d]">
-              Subscribe for private invitations to rare single-origin heartwood batches, Vedic seasonal harvesting rituals, and exclusive gift sets.
+              Subscribe for private invitations to rare single-origin heartwood batches, Vedic seasonal
+              harvesting rituals, and exclusive gift sets.
             </p>
             <NewsletterForm />
           </div>

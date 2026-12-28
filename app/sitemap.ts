@@ -1,9 +1,14 @@
 import { MetadataRoute } from 'next';
-import { products } from '@/lib/data/products';
+import { getStore } from '@/lib/db';
+import { publishedPosts } from '@/lib/contentStore';
 import { SITE_URL } from '@/lib/seo';
+export const dynamic = 'force-dynamic';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
+  const store = getStore();
+  const products = store.products;
+  const posts = publishedPosts(store);
 
   // Static core routes
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -21,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      lastModified: store.heritage.updatedAt,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -41,6 +46,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const blogRoutes = [
+    { url: baseUrl + '/blog' },
+    ...posts.map((post) => ({ url: baseUrl + '/blog/' + post.slug, lastModified: post.updatedAt })),
+  ];
+  return [...staticRoutes, ...blogRoutes, ...productRoutes];
 }
-

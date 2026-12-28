@@ -3,16 +3,11 @@
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
-import { products } from '@/lib/data/products';
+import type { Product as StoreProduct } from '@/lib/types';
 import { gsap, useGSAP } from '@/lib/gsap';
-import {
-  Flame,
-  Sparkles,
-  ShoppingBag,
-  Check,
-} from 'lucide-react';
+import { Flame, Sparkles, ShoppingBag, Check } from 'lucide-react';
 
-export default function ChandanDualityMarketing() {
+export default function ChandanDualityMarketing({ products }: { products: StoreProduct[] }) {
   const { addItem } = useCart();
   const [addedStick, setAddedStick] = useState(false);
   const [addedPowder, setAddedPowder] = useState(false);
@@ -59,7 +54,7 @@ export default function ChandanDualityMarketing() {
         },
       });
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   const stickProduct = products.find((p) => p.id === 'gg-02');
@@ -92,7 +87,8 @@ export default function ChandanDualityMarketing() {
           The Two Realms of <span className="italic text-[#9a7220]">Mysore Chandan</span>
         </h2>
         <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
-          From ancient Vedic rituals to royal palatial beauty remedies, explore the twin powers of Green Gold Organics.
+          From ancient Vedic rituals to royal palatial beauty remedies, explore the twin powers of Green
+          Gold Organics.
         </p>
       </div>
 
@@ -131,7 +127,8 @@ export default function ChandanDualityMarketing() {
                 Purify Your Sanctum with Sacred Fire
               </h3>
               <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
-                When burned in home havans or temple yajnas, raw Chandan sticks release volatile santalols that neutralize airborne bacteria, elevate mood, and establish a profound meditative aura.
+                When burned in home havans or temple yajnas, raw Chandan sticks release volatile santalols
+                that neutralize airborne bacteria, elevate mood, and establish a profound meditative aura.
               </p>
             </div>
 
@@ -220,7 +217,9 @@ export default function ChandanDualityMarketing() {
                 Anoint Your Skin with Celestial Radiance
               </h3>
               <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
-                Applied as a silky lepam with raw milk or rosewater, pure Chandan powder quenches inflammatory acne, lightens sun tan, refines open pores, and bestows an ethereal lit-from-within complexion.
+                Applied as a silky lepam with raw milk or rosewater, pure Chandan powder quenches
+                inflammatory acne, lightens sun tan, refines open pores, and bestows an ethereal
+                lit-from-within complexion.
               </p>
             </div>
 

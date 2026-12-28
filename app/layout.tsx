@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
+import { getStore } from '@/lib/db';
 import StorefrontChrome from '@/components/StorefrontChrome';
 import { generateOrganizationJsonLd, generateWebsiteJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://greengoldorganics.in'),
   title: {
-    default: 'Green Gold Organics | 100% Pure Mysore Sandalwood (Chandan), Sticks, Powder & Forest Botanicals',
+    default:
+      'Green Gold Organics | 100% Pure Mysore Sandalwood (Chandan), Sticks, Powder & Forest Botanicals',
     template: '%s | Green Gold Organics',
   },
   description:
@@ -75,11 +77,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+// Render the current collection menu on each new request.
+export const dynamic = 'force-dynamic';
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const store = getStore();
+  // Only the existing public promotion may appear in storefront banners.
+  const offer = store.coupons.find((c) => c.active && c.code === 'CHANDAN10');
+  const promotion = offer
+    ? 'Use ' +
+      offer.code +
+      ' for ' +
+      (offer.type === 'fixed' ? '₹' + offer.value : offer.value + '%') +
+      ' off' +
+      (offer.minimum ? ' on orders of ₹' + offer.minimum + ' or more' : '') +
+      (offer.maxDiscount ? ' (up to ₹' + offer.maxDiscount + ')' : '')
+    : '';
+  const categories = store.categories.map(({ name, slug }) => ({ name, slug }));
   const organizationJsonLd = generateOrganizationJsonLd();
   const websiteJsonLd = generateWebsiteJsonLd();
 
@@ -102,9 +115,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <CartProvider>
+        <CartProvider promotion={promotion}>
           <WishlistProvider>
-            <StorefrontChrome>{children}</StorefrontChrome>
+            <StorefrontChrome categories={categories}>{children}</StorefrontChrome>
           </WishlistProvider>
         </CartProvider>
       </body>

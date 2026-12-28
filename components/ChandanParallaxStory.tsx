@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import { products } from '@/lib/data/products';
+import type { Product as StoreProduct } from '@/lib/types';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { Sparkles, ShoppingBag, Check, ArrowRight, ShieldCheck } from 'lucide-react';
 
@@ -35,7 +35,7 @@ const spotlightMeta = [
   },
 ];
 
-export default function ChandanParallaxStory() {
+export default function ChandanParallaxStory({ products }: { products: StoreProduct[] }) {
   const { addItem, setIsCartOpen } = useCart();
   const sectionRef = useRef<HTMLElement>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
@@ -57,7 +57,7 @@ export default function ChandanParallaxStory() {
             end: 'bottom top',
             scrub: 0.8,
           },
-        }
+        },
       );
 
       // Smooth stagger entrance for the 3 flagship cards
@@ -97,7 +97,7 @@ export default function ChandanParallaxStory() {
 
       return () => mm.revert();
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   const handleQuickAdd = (product: (typeof products)[number] | undefined) => {
@@ -127,13 +127,11 @@ export default function ChandanParallaxStory() {
             SIGNATURE MYSORE COLLECTION
           </span>
           <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#16271b] tracking-tight">
-            Three Expressions of{' '}
-            <span className="italic text-[#9a7220]">
-              Pure Chandan
-            </span>
+            Three Expressions of <span className="italic text-[#9a7220]">Pure Chandan</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#4a574d] leading-relaxed">
-            Shop our core Mysore Sandalwood line—crafted for sacred Agni rituals, radiant skin lepam, and royal gifting.
+            Shop our core Mysore Sandalwood line—crafted for sacred Agni rituals, radiant skin lepam, and
+            royal gifting.
           </p>
         </div>
 
@@ -202,7 +200,11 @@ export default function ChandanParallaxStory() {
                           : 'bg-[#16271b] hover:bg-[#1e3525] text-[#f5dfb0] border border-[#c89b3c]/40'
                       }`}
                     >
-                      {addedId === p.id ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+                      {addedId === p.id ? (
+                        <Check className="w-3.5 h-3.5" />
+                      ) : (
+                        <ShoppingBag className="w-3.5 h-3.5" />
+                      )}
                       <span>{addedId === p.id ? 'Added!' : 'Add'}</span>
                     </button>
                     <Link

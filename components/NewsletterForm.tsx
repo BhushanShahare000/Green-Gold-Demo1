@@ -2,7 +2,9 @@
 
 import React, { useState } from 'react';
 
+import { useCart } from '@/context/CartContext';
 export default function NewsletterForm() {
+  const { promotion } = useCart();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -15,7 +17,7 @@ export default function NewsletterForm() {
   if (subscribed) {
     return (
       <div className="mt-6 p-4 rounded-xl bg-white border-2 border-emerald-400 text-emerald-950 text-xs font-semibold max-w-md mx-auto shadow-sm">
-        ✨ Welcome to the Green Gold Organics Sanctuary! Use coupon code <span className="underline font-bold text-amber-700">CHANDAN10</span> at checkout for 10% off your sandalwood order.
+        ✨ Welcome to the Green Gold Organics Sanctuary! {promotion}
       </div>
     );
   }
@@ -34,7 +36,7 @@ export default function NewsletterForm() {
         type="submit"
         className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex-shrink-0"
       >
-        Get 10% Off
+        Subscribe
       </button>
     </form>
   );

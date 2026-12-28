@@ -1,3 +1,4 @@
+import { resolveCategory } from '@/lib/contentStore';
 import { NextResponse } from 'next/server';
 import { getProducts, addProduct } from '@/lib/db';
 import { getAdminSession, unauthorizedAdminResponse } from '@/lib/adminAuth';
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
         p.name.toLowerCase().includes(q) ||
         p.shortDescription.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        (p.tags || []).some((t) => t.toLowerCase().includes(q))
+        (p.tags || []).some((t) => t.toLowerCase().includes(q)),
     );
   }
 
@@ -49,11 +50,15 @@ export async function POST(request: Request) {
   }
   try {
     const body = await request.json();
-    if (!body.name || !body.price) {
+    if (body.stockCount !== undefined && (!Number.isSafeInteger(body.stockCount) || body.stockCount < 0)) {
       return NextResponse.json(
-        { success: false, message: 'Name and price are required' },
-        { status: 400 }
+        { success: false, message: 'Stock must be a non-negative whole number' },
+        { status: 400 },
       );
+    }
+    if (body.stockCount === 0) body.inStock = false;
+    if (!body.name || !body.price) {
+      return NextResponse.json({ success: false, message: 'Name and price are required' }, { status: 400 });
     }
 
     const price = Number(body.price);
@@ -61,12 +66,14 @@ export async function POST(request: Request) {
     const discountPercent =
       originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
 
-    const categorySlug =
-      body.categorySlug ||
-      (body.category || 'sandalwood-chandan')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-');
-
+    const match = resolveCategory(body);
+    if (!match)
+      return NextResponse.json(
+        { success: false, message: 'Select an existing category.' },
+        { status: 400 },
+      );
+    body.categorySlug = match.slug;
+    body.category = match.name;
     const newProduct: Product = {
       id: `gg-${Date.now()}`,
       slug:
@@ -74,35 +81,27 @@ export async function POST(request: Request) {
         `${body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString().slice(-4)}`,
       name: String(body.name).trim(),
       category: body.category || 'Sandalwood & Chandan',
-      categorySlug,
+      categorySlug: body.categorySlug,
       price,
       originalPrice,
       discountPercent,
-      rating: 5.0,
-      reviewsCount: 1,
+      rating: 0,
+      reviewsCount: 0,
       image: body.image || '/images/products/chandan-pouch.jpg',
       gallery: [body.image || '/images/products/chandan-pouch.jpg'],
-      shortDescription:
-        body.shortDescription || 'Pure Mysore Sandalwood & organic Vedic botanical creation.',
-      description:
-        body.description ||
-        body.shortDescription ||
-        '100% pure Green Gold Organics botanical crafted from ethically harvested Mysore heartwood.',
-      benefits: body.benefits || [
-        '100% Pure Mysore Santalum Album',
-        'Lab-Certified Purity',
-        'Zero Synthetic Fragrance',
-      ],
-      ingredients: body.ingredients || ['100% Pure Mysore Sandalwood Heartwood'],
-      howToUse: body.howToUse || ['Use daily for sacred rituals or soothing skin lepam.'],
+      shortDescription: body.shortDescription || '',
+      description: body.description || body.shortDescription || '',
+      benefits: body.benefits || [],
+      ingredients: body.ingredients || [],
+      howToUse: body.howToUse || [],
       sizes: body.sizes || [body.defaultSize || '100g'],
       defaultSize: body.defaultSize || '100g',
       inStock: body.inStock !== undefined ? Boolean(body.inStock) : true,
-      stockCount: Number(body.stockCount) || 50,
+      stockCount: body.stockCount ?? 50,
       featured: Boolean(body.featured),
       bestSeller: Boolean(body.bestSeller),
       isNew: Boolean(body.isNew),
-      tags: body.tags || ['Chandan', 'Green Gold Organics', 'Pure'],
+      tags: body.tags || [],
       sku: body.sku || `GG-${Date.now().toString().slice(-6)}`,
     };
 
@@ -110,12 +109,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       { success: true, message: 'Product created successfully', product: saved },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error: any) {
-    return NextResponse.json(
-      { success: false, message: error.message || 'Server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, message: error.message || 'Server error' }, { status: 500 });
   }
 }
