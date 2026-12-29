@@ -1280,7 +1280,222 @@
   "enquiries": [],
   "admin": {
     "email": "admin@greengoldorganics.in",
-    "passwordHash": "$2a$10$WsCaHKqhtjI.FsETKqn72u4.8TkaPLMFl02IpkFglwl5AZwD/5Mzq",
-    "updatedAt": "2026-12-28T10:12:16.515Z"
-  }
+    "passwordHash": "$2a$10$31vNcMe7P9I9cArmRpECxO2vHTAHqN8RXB4KTPUV8Is0RLsDhj5dS",
+    "updatedAt": "2026-12-29T07:37:24.512Z"
+  },
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Sacred Sandalwood & Chandan",
+      "slug": "sandalwood-chandan",
+      "description": "100% Pure Mysore Sandalwood (Chandan) sticks, cold-milled powders, authentic oils, and ritual heritage.",
+      "image": "/images/products/chandan-sticks.jpg",
+      "itemCount": 5
+    },
+    {
+      "id": "cat-2",
+      "name": "Organic Powders & Ubtans",
+      "slug": "organic-powders",
+      "description": "Hermetically sealed Kraft paper pouches of single-origin wild herbs, Kasturi Manjal, and radiant ubtans.",
+      "image": "/images/products/chandan-pouch.jpg",
+      "itemCount": 3
+    },
+    {
+      "id": "cat-3",
+      "name": "Luxury Editions & Gift Boxes",
+      "slug": "luxury-editions",
+      "description": "Artisanal slide-out black & gold rigid drawer boxes for weddings, corporate gifting, and sacred rituals.",
+      "image": "/images/products/chandan-box.jpg",
+      "itemCount": 2
+    },
+    {
+      "id": "cat-4",
+      "name": "Vedic Botanical Skincare",
+      "slug": "botanical-skincare",
+      "description": "Classical Kumkumadi elixirs, Chandan-infused forest aloe vera gels, and Kannauj rose hydrosols.",
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+      "itemCount": 3
+    },
+    {
+      "id": "cat-5",
+      "name": "Haircare & Scalp Elixirs",
+      "slug": "haircare-elixirs",
+      "description": "Slow-simmered Wild Amla, Bhringraj, and Sandalwood-infused root oils for dense lustrous hair.",
+      "image": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80",
+      "itemCount": 1
+    },
+    {
+      "id": "cat-6",
+      "name": "Sacred Rituals & Accessories",
+      "slug": "vedic-rituals",
+      "description": "Handmade stone Sahana rubbing slabs, zero-charcoal pure sandalwood dhoop, and puja essentials.",
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80",
+      "itemCount": 2
+    }
+  ],
+  "posts": [
+    {
+      "slug": "sandalwood-sticks-or-powder",
+      "category": "Buying guide",
+      "title": "Sandalwood sticks or powder?",
+      "image": "/images/products/chandan-sticks.jpg",
+      "alt": "A bundle of sandalwood sticks",
+      "intro": "The easiest way to choose is to picture your morning. Do you enjoy grinding a little chandan by hand, or would you prefer to measure out a spoonful?",
+      "sections": [
+        [
+          "For a slower ritual",
+          "A stick and a grinding stone give you control over how much paste you prepare. If you already have a stone, check the length of the stick against the space you have to work with. A short piece can be awkward to grip."
+        ],
+        [
+          "For a quick start",
+          "Powder saves the grinding step. If your routine calls for paste, start with a small portion in a separate bowl and add water a few drops at a time. Keep the measuring spoon dry so moisture stays out of the pouch."
+        ],
+        [
+          "Before you choose",
+          "Read the ingredient list and the intended use on the pack. A powder blend and a single-ingredient powder can look similar. If you are buying for someone else, ask whether they already own a grinding stone."
+        ]
+      ],
+      "id": "sandalwood-sticks-or-powder",
+      "published": true,
+      "seoTitle": "",
+      "seoDescription": ""
+    },
+    {
+      "slug": "reading-a-batch-report",
+      "category": "On the label",
+      "title": "How to read a batch report",
+      "image": "/images/products/chandan-pouch.jpg",
+      "alt": "Sandalwood powder in a labelled pouch",
+      "intro": "Start with the small print on your pack. A batch number is the link between the product in your hand and the sample described in a report.",
+      "sections": [
+        [
+          "Match the numbers",
+          "Look for ?Batch?, ?Lot? or ?Batch No.? near the packing date. Compare every letter and digit with the report. Check the product name and form too, especially when several powders share a similar name."
+        ],
+        [
+          "Read across one row",
+          "Choose one test and follow it across the page. The parameter names what was measured. The result gives the finding for the sample. If a limit is listed, compare the units before comparing the numbers."
+        ],
+        [
+          "Ask a precise question",
+          "If the codes differ or a result is unclear, send the seller a photo of the label and the report number. Ask for the report that matches your pack and an explanation of the specific row."
+        ]
+      ],
+      "id": "reading-a-batch-report",
+      "published": true,
+      "seoTitle": "",
+      "seoDescription": ""
+    },
+    {
+      "slug": "choosing-a-chandan-gift",
+      "category": "Gifting",
+      "title": "Choosing a chandan gift",
+      "image": "/images/products/chandan-box.jpg",
+      "alt": "A sandalwood gift box",
+      "intro": "Think about the first time the recipient will open the box. What will they reach for, and what else will they need to use it?",
+      "sections": [
+        [
+          "Start with a familiar routine",
+          "Someone who grinds chandan regularly may appreciate a fresh stick. For a first-time recipient, a small pouch of powder can be easier to use with the tools they already own."
+        ],
+        [
+          "Check the contents",
+          "Read the list of included items alongside the photograph. If a stone, bowl or spoon appears in the picture, check whether it comes in the box. Compare the individual pack sizes too."
+        ],
+        [
+          "Keep the label with the gift",
+          "Leave each pack sealed and keep its batch information visible. Tie a handwritten note around the outer box so the recipient can still find the ingredients and care instructions."
+        ]
+      ],
+      "id": "choosing-a-chandan-gift",
+      "published": true,
+      "seoTitle": "",
+      "seoDescription": ""
+    }
+  ],
+  "heritage": {
+    "badge": "HERITAGE BOTANICALS • PURE MYSORE CHANDAN",
+    "heading": "Rooted in Vedic Sacred Forests. Crafted for Royalty.",
+    "intro": "Green Gold Organics was founded to resurrect the uncompromised purity of genuine Indian Sandalwood (Santalum album) — free from artificial perfumes, synthetic sawdust fillers, and premature harvesting.",
+    "missionLabel": "OUR MISSION & INTEGRITY",
+    "missionTitle": "The Legend of Mysore Sandalwood (Chandan)",
+    "history": "In Ayurvedic pharmacology, Sandalwood (Chandana) is classified as Sheeta Virya (deeply cooling) and Varnya (complexion-illuminating). Yet in modern markets, over 90% of commercial \"sandalwood powders\" and \"incense\" are adulterated with bleached sawdust, chemical musks, or synthetic fixatives.",
+    "craft": "At Green Gold Organics, we operate with unbending reverence for authenticity. Every stick, log, and pouch originates from sustainably managed mature Sandalwood heartwood aged over 25 years. We employ low-temperature granite pulverizers that prevent frictional heat degradation, locking in the natural alpha and beta santalol essential oils.",
+    "forestryTitle": "Ethical Forestry & Ecological Regeneration",
+    "forestry": "Sandalwood is a protected national treasure in India. For every mature tree harvested by our certified forest partners in Karnataka, five new saplings are planted and nurtured under forest-department supervision. By purchasing Green Gold Organics, you actively participate in the conservation of this sacred heritage tree.",
+    "button": "Explore The Pure Collection",
+    "highlights": "100% Certified Santalum Album (Mysore Botanical Strain)\nEco-Friendly Resealable Kraft Pouches with Aroma Lock\nHandmade Rigid Sliding Drawer Packaging with Hot Gold Foil\nZero Animal Cruelty, Chemical Binders, or Artificial Colors",
+    "gallery": [
+      {
+        "src": "/images/products/chandan-pouch.jpg",
+        "alt": "Green Gold Organics Chandan Pouch"
+      },
+      {
+        "src": "/images/products/chandan-sticks.jpg",
+        "alt": "Royal Mysore Sandalwood Sticks"
+      },
+      {
+        "src": "/images/products/chandan-box.jpg",
+        "alt": "Luxury Sandalwood Drawer Box"
+      }
+    ],
+    "seoTitle": "Our Heritage & Mysore Sandalwood",
+    "seoDescription": "Explore the story of Green Gold Organics, from the origins of Mysore sandalwood to our approach to sourcing, milling and packaging chandan."
+  },
+  "coupons": [
+    {
+      "id": "CHANDAN10",
+      "code": "CHANDAN10",
+      "type": "percent",
+      "value": 10,
+      "minimum": 0,
+      "maxDiscount": null,
+      "active": true
+    },
+    {
+      "id": "GOLD10",
+      "code": "GOLD10",
+      "type": "percent",
+      "value": 10,
+      "minimum": 0,
+      "maxDiscount": null,
+      "active": true
+    },
+    {
+      "id": "AYUR10",
+      "code": "AYUR10",
+      "type": "percent",
+      "value": 10,
+      "minimum": 0,
+      "maxDiscount": null,
+      "active": true
+    },
+    {
+      "id": "GOLD20",
+      "code": "GOLD20",
+      "type": "percent",
+      "value": 20,
+      "minimum": 1000,
+      "maxDiscount": null,
+      "active": true
+    },
+    {
+      "id": "HERBAL20",
+      "code": "HERBAL20",
+      "type": "percent",
+      "value": 20,
+      "minimum": 1000,
+      "maxDiscount": null,
+      "active": true
+    },
+    {
+      "id": "FIRST50",
+      "code": "FIRST50",
+      "type": "fixed",
+      "value": 50,
+      "minimum": 300,
+      "maxDiscount": null,
+      "active": true
+    }
+  ]
 }

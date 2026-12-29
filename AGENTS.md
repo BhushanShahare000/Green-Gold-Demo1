@@ -1,6 +1,6 @@
 # Green Gold Organics — project guide for coding agents
 
-## Project progress — 28 December 2026
+## Project progress — 29 December 2026
 
 **Project context.** Green Gold Organics is building an India-only online store for sandalwood, A2 desi ghee, herbal powders and gifts. Customers need evidence of authenticity for the exact pack they buy. Staff need to operate the store independently. See [context.md](context.md) for the full brief.
 
@@ -23,6 +23,8 @@
 
 | Date (IST) | Files or area | Change | Verification | Remaining work |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | tsconfig.json and AGENTS.md | Removed unsupported `"ignoreDeprecations": "6.0"` compiler option causing `next build` TS5103 failure | TypeScript check passed | None |
+| 2026-12-29 | app/admin/SignIn.tsx and AGENTS.md | Pre-filled the default admin email in the sign-in form while keeping password entry and browser autofill secure | TypeScript check passed | None for sign-in pre-fill |
 | 2026-12-28 | AGENTS.md | Consolidated the project brief, current status, final product, 12-phase plan and ongoing tracking rule | Compared with context.md, README.md and the project structure. Documentation only | Begin phase 1 when requested |
 | 2026-12-28 | app/blog/, Navbar, Footer, sitemap and PROJECT-STATUS.md | Added the public journal, three guides and the project assessment | TypeScript, HTTP 200 for all blog pages, unknown slug 404 and sitemap checks passed | Review copy and test responsive layouts |
 | 2026-12-28 | HeritageEditor, admin routes and workspace, protected Heritage API, lib/heritage, heritageStore, db, content helpers, app/about, sitemap, AGENTS.md and PROJECT-STATUS.md | Added editable Heritage copy, gallery and alt text, SEO preview, server-rendered metadata, canonical URL, social cards, AboutPage and breadcrumb structured data. Existing stores use original content by default. | Isolated production build passed. Chrome verified admin access, invalid writes, publish and reload, storefront metadata, alt text, structured data, sitemap timestamp and 360px layouts. | Review existing sourcing and certification claims before launch. Publishing is immediate. |

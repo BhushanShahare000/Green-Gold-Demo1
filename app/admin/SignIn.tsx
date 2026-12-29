@@ -6,7 +6,7 @@ import { adminUrl, type Tab } from './routes';
 // Keep credential state in the sign-in screen, separate from the store dashboard.
 export default function SignIn({ tab }: { tab: Tab }) {
   const [reset, setReset] = useState(false);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState('admin@greengoldorganics.in');
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [authFeedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
